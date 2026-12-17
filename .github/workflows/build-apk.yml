@@ -29,10 +29,15 @@ jobs:
         with:
           packages: 'platform-tools'
 
-      - name: Install dependencies & sync Capacitor Android
+      - name: Install dependencies, generate app icon & sync Capacitor Android
         run: |
           npm install
           npx cap add android
+          if [ -f "www/icon.png" ]; then
+            mkdir -p assets
+            cp www/icon.png assets/icon.png
+            npx @capacitor/assets generate --android
+          fi
           npx cap sync android
 
       - name: Build Debug APK

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raychem Elbow Boot — 3D Hollow T-Boot Assembly</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { overflow: hidden; background: #eef3f8; color: #0f172a; }
+    #canvas-container { width: 100vw; height: 100vh; display: block; }
+    .bottom-ui {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 640px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      z-index: 10;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: none;
+      width: 44px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button.active { background: #0284c7; }
+    button svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    input[type="range"] {
+      flex: 1;
+      width: 100%;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+    .credit-footer {
+      position: fixed;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #475569;
+      z-index: 10;
+      pointer-events: none;
+      letter-spacing: 0.2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bottom-ui">
+    <div class="btn-row">
+      <button id="btnExplode" title="Explode" aria-label="Explode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6" />
+          <path d="M9 21H3v-6" />
+          <path d="M21 3l-7 7" />
+          <path d="M3 21l7-7" />
+        </svg>
+      </button>
+      <button id="btnAssemble" class="active" title="Assemble" aria-label="Assemble">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14h6v6" />
+          <path d="M20 10h-6V4" />
+          <path d="M14 10l7-7" />
+          <path d="M3 21l7-7" />
+        </svg>
+      </button>
+      <button id="btnCrossSection" class="active" title="Cross-Section" aria-label="Cross-Section" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20" stroke-dasharray="3 3" />
+          <rect x="3" y="5" width="7" height="14" rx="1.5" />
+          <path d="M14 5h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
+        </svg>
+      </button>
+    </div>
+    <div class="slider-row">
+      <span>Assembly</span>
+      <input type="range" id="slider" min="0" max="100" value="100" />
+      <span id="pct">100%</span>
+    </div>
+  </div>
+
+  <div class="credit-footer">made by Vishal Anand</div>
+
+  <div id="canvas-container"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xeef3f8);
+
+    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0.3, -0.35, 12.6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.localClippingEnabled = true;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0.2, -0.35, 0);
+
+    // Crisp technical lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    keyLight.position.set(4, 6, 12);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
+    rimLight.position.set(-5, -3, 8);
+    scene.add(rimLight);
+
+    // Background grid
+    const grid = new THREE.GridHelper(22, 28, 0xcbd5e1, 0xdce5f0);
+    grid.rotation.x = Math.PI / 2;
+    grid.position.z = -2.8;
+    scene.add(grid);
+
+    // Materials (dedicated material for black rubber boot so only the boot gets clipped)
+    const matBootRubber   = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.7, side: THREE.DoubleSide });
+    const matOuterRubber  = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.7, side: THREE.DoubleSide });
+    const matRedInsulator = new THREE.MeshStandardMaterial({ color: 0x9b3a2e, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide });
+    const matGoldBrass    = new THREE.MeshStandardMaterial({ color: 0xd4a63a, roughness: 0.3, metalness: 0.85, side: THREE.DoubleSide });
+    const matCopper       = new THREE.MeshStandardMaterial({ color: 0xc2703d, roughness: 0.35, metalness: 0.85 });
+    const matGreyLug      = new THREE.MeshStandardMaterial({ color: 0x8b95a5, roughness: 0.38, metalness: 0.78 });
+    const matSteel        = new THREE.MeshStandardMaterial({ color: 0xb0bac6, roughness: 0.28, metalness: 0.88 });
+    const matDarkSteel    = new THREE.MeshStandardMaterial({ color: 0x525d6b, roughness: 0.38, metalness: 0.82 });
+    const matXLPE         = new THREE.MeshStandardMaterial({ color: 0xf4f7fb, roughness: 0.4, side: THREE.DoubleSide });
+    const matSemiCon      = new THREE.MeshStandardMaterial({ color: 0x2d3138, roughness: 0.8, side: THREE.DoubleSide });
+    const matStressCone   = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55, side: THREE.DoubleSide });
+    const matRedJacket    = new THREE.MeshStandardMaterial({ color: 0xc94a42, roughness: 0.55, side: THREE.DoubleSide });
+    const matBrownEarth   = new THREE.MeshStandardMaterial({ color: 0x8b4a24, roughness: 0.5, metalness: 0.25 });
+
+    const bootSectionPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02);
+
+    // Hollow 360-degree tube with wall thickness (open top & bottom)
+    function createHollowTube(rTopOuter, rBotOuter, rTopInner, rBotInner, h, mat, seg = 48) {
+      const group = new THREE.Group();
+      const outer = new THREE.Mesh(new THREE.CylinderGeometry(rTopOuter, rBotOuter, h, seg, 1, true), mat);
+      const inner = new THREE.Mesh(new THREE.CylinderGeometry(rTopInner, rBotInner, h, seg, 1, true), mat);
+
+      const topShape = new THREE.Shape();
+      topShape.absarc(0, 0, rTopOuter, 0, Math.PI * 2, false);
+      const topHole = new THREE.Path();
+      topHole.absarc(0, 0, rTopInner, 0, Math.PI * 2, true);
+      topShape.holes.push(topHole);
+      const topCap = new THREE.Mesh(new THREE.ShapeGeometry(topShape, seg), mat);
+      topCap.rotation.x = -Math.PI / 2;
+      topCap.position.y = h / 2;
+
+      const botShape = new THREE.Shape();
+      botShape.absarc(0, 0, rBotOuter, 0, Math.PI * 2, false);
+      const botHole = new THREE.Path();
+      botHole.absarc(0, 0, rBotInner, 0, Math.PI * 2, true);
+      botShape.holes.push(botHole);
+      const botCap = new THREE.Mesh(new THREE.ShapeGeometry(botShape, seg), mat);
+      botCap.rotation.x = Math.PI / 2;
+      botCap.position.y = -h / 2;
+
+      group.add(outer, inner, topCap, botCap);
+      return group;
+    }
+
+    // Part groups
+    const gBushing      = new THREE.Group();
+    const gRedPlug      = new THREE.Group();
+    const gBolt         = new THREE.Group();
+    const gBlackCover   = new THREE.Group();
+    const gBootOuter    = new THREE.Group();
+    const gLug          = new THREE.Group();
+    const gStressCone   = new THREE.Group();
+    const gConductor    = new THREE.Group();
+    const gXLPE         = new THREE.Group();
+    const gRedJacket    = new THREE.Group();
+
+    const root = new THREE.Group();
+    scene.add(root);
+    root.add(gBushing, gBootOuter, gRedPlug, gBolt, gBlackCover, gLug, gStressCone, gConductor, gXLPE, gRedJacket);
+
+    // 1. EQUIPMENT BUSHING, FLANGE, BOLTS & EXTENDED RED INSULATOR WITH SOLID FRONT FACE + FITTED BRASS HEX NUT
+    const flange = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.28, 36), matSteel);
+    flange.rotation.z = Math.PI / 2;
+    flange.position.set(2.35, 1.0, 0);
+    gBushing.add(flange);
+
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2;
+      const fBolt = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.65, 6), matSteel);
+      fBolt.rotation.z = Math.PI / 2;
+      fBolt.position.set(2.35, 1.0 + Math.cos(ang) * 0.94, Math.sin(ang) * 0.94);
+      gBushing.add(fBolt);
+    }
+
+    const eqPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 1.35, 32), matSteel);
+    eqPipe.rotation.z = Math.PI / 2;
+    eqPipe.position.set(3.15, 1.0, 0);
+    gBushing.add(eqPipe);
+
+    const redBushingFullCyl = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.61, 0.70, 2.28, 36, 1, false),
+      matRedInsulator
+    );
+    redBushingFullCyl.rotation.z = Math.PI / 2;
+    redBushingFullCyl.position.set(1.06, 1.0, 0.0);
+    gBushing.add(redBushingFullCyl);
+
+    const redBushingSolidFrontDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.61, 0.61, 0.08, 36),
+      matRedInsulator
+    );
+    redBushingSolidFrontDisc.rotation.z = Math.PI / 2;
+    redBushingSolidFrontDisc.position.set(-0.08, 1.0, 0.0);
+    gBushing.add(redBushingSolidFrontDisc);
+
+    const rightInsulatorBrassCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 32), matGoldBrass);
+    rightInsulatorBrassCollar.rotation.z = Math.PI / 2;
+    rightInsulatorBrassCollar.position.set(-0.08, 1.0, 0.0);
+    gBushing.add(rightInsulatorBrassCollar);
+
+    const rightInsulatorHexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.20, 6), matGoldBrass);
+    rightInsulatorHexNut.rotation.z = Math.PI / 2;
+    rightInsulatorHexNut.position.set(-0.11, 1.0, 0.0);
+    gBushing.add(rightInsulatorHexNut);
+
+    const rightInsulatorThreadHole = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.22, 16), matDarkSteel);
+    rightInsulatorThreadHole.rotation.z = Math.PI / 2;
+    rightInsulatorThreadHole.position.set(-0.12, 1.0, 0.0);
+    gBushing.add(rightInsulatorThreadHole);
+
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.55, 24), matCopper);
+    stud.rotation.z = Math.PI / 2;
+    stud.position.set(1.5, 1.0, 0.04);
+    gBushing.add(stud);
+
+    const studTip = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.72, 20), matSteel);
+    studTip.rotation.z = Math.PI / 2;
+    studTip.position.set(0.62, 1.0, 0.04);
+    gBushing.add(studTip);
+
+    // 2. SINGLE INTEGRATED HOLLOW T-SHAPE RUBBER BOOT + OUTSIDE BLACK HOOK FOR EARTHING CABLE
+    const hBoot = createHollowTube(0.84, 0.84, 0.70, 0.70, 3.65, matBootRubber, 48);
+    hBoot.rotation.z = Math.PI / 2;
+    hBoot.position.set(0.12, 1.0, 0.0);
+    gBootOuter.add(hBoot);
+
+    const vBoot = createHollowTube(0.68, 0.62, 0.56, 0.50, 2.65, matBootRubber, 48);
+    vBoot.position.set(-0.2, -0.775, 0.0);
+    gBootOuter.add(vBoot);
+
+    const teeJointCollar = createHollowTube(0.76, 0.72, 0.56, 0.54, 0.45, matBootRubber, 48);
+    teeJointCollar.position.set(-0.2, 0.35, 0.0);
+    gBootOuter.add(teeJointCollar);
+
+    // External black hook mounted on the right/outside wall of the vertical boot stem
+    const hookBase = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.22, 0.18), matBootRubber);
+    hookBase.position.set(0.45, -0.15, 0.05);
+    gBootOuter.add(hookBase);
+
+    const hookLoop = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 12, 24), matBootRubber);
+    hookLoop.position.set(0.53, -0.18, 0.05);
+    gBootOuter.add(hookLoop);
+
+    // 3. SLIGHTLY CONICAL RED INSULATING REAR PLUG + BRASS HEX NUT
+    const redPlugOuter = createHollowTube(0.66, 0.61, 0.54, 0.49, 1.48, matRedInsulator, 36);
+    redPlugOuter.rotation.z = Math.PI / 2;
+    redPlugOuter.position.set(-1.06, 1.0, 0.0);
+    gRedPlug.add(redPlugOuter);
+
+    const redPlugBrassRim = createHollowTube(0.50, 0.46, 0.44, 0.40, 1.50, matGoldBrass, 36);
+    redPlugBrassRim.rotation.z = Math.PI / 2;
+    redPlugBrassRim.position.set(-1.06, 1.0, 0.01);
+    gRedPlug.add(redPlugBrassRim);
+
+    const redPlugInnerCore = createHollowTube(0.40, 0.37, 0.32, 0.29, 1.52, matRedInsulator, 36);
+    redPlugInnerCore.rotation.z = Math.PI / 2;
+    redPlugInnerCore.position.set(-1.06, 1.0, 0.02);
+    gRedPlug.add(redPlugInnerCore);
+
+    const brassRingCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.12, 32), matGoldBrass);
+    brassRingCollar.rotation.z = Math.PI / 2;
+    brassRingCollar.position.set(-1.78, 1.0, 0.0);
+    gRedPlug.add(brassRingCollar);
+
+    const brassHexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 6), matGoldBrass);
+    brassHexNut.rotation.z = Math.PI / 2;
+    brassHexNut.position.set(-1.82, 1.0, 0.0);
+    gRedPlug.add(brassHexNut);
+
+    const brassHexRecess = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 16), matDarkSteel);
+    brassHexRecess.rotation.z = Math.PI / 2;
+    brassHexRecess.position.set(-1.83, 1.0, 0.0);
+    gRedPlug.add(brassHexRecess);
+
+    // 4. 2-SIDED THREADED BOLT (Threaded both ends with smooth unthreaded middle section)
+    const smoothCenterShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.56, 20), matSteel);
+    smoothCenterShaft.rotation.z = Math.PI / 2;
+    smoothCenterShaft.position.set(-0.22, 1.0, 0.06);
+    gBolt.add(smoothCenterShaft);
+
+    const leftThreadCore = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.54, 20), matSteel);
+    leftThreadCore.rotation.z = Math.PI / 2;
+    leftThreadCore.position.set(-0.77, 1.0, 0.06);
+    gBolt.add(leftThreadCore);
+
+    const rightThreadCore = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.54, 20), matSteel);
+    rightThreadCore.rotation.z = Math.PI / 2;
+    rightThreadCore.position.set(0.33, 1.0, 0.06);
+    gBolt.add(rightThreadCore);
+
+    for (let i = 0; i < 8; i++) {
+      const lRidge = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.015, 10, 20), matDarkSteel);
+      lRidge.rotation.y = Math.PI / 2;
+      lRidge.position.set(-0.53 - i * 0.068, 1.0, 0.06);
+      gBolt.add(lRidge);
+
+      const rRidge = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.015, 10, 20), matDarkSteel);
+      rRidge.rotation.y = Math.PI / 2;
+      rRidge.position.set(0.09 + i * 0.068, 1.0, 0.06);
+      gBolt.add(rRidge);
+    }
+
+    // 5. BLACK RUBBER END COVER (Thick solid end cap so brass nut never shows through when assembled)
+    const coverCupFull = new THREE.Group();
+    const cupDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 0.22, 36), matOuterRubber);
+    cupDisc.rotation.z = Math.PI / 2;
+    cupDisc.position.set(-1.95, 1.0, 0.0);
+    const cupSkirt = createHollowTube(0.87, 0.87, 0.81, 0.81, 0.45, matOuterRubber, 36);
+    cupSkirt.rotation.z = Math.PI / 2;
+    cupSkirt.position.set(-1.66, 1.0, 0.0);
+    coverCupFull.add(cupDisc, cupSkirt);
+    gBlackCover.add(coverCupFull);
+
+    const pullTab = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 10, 20), matOuterRubber);
+    pullTab.position.set(-1.92, 1.93, 0.0);
+    gBlackCover.add(pullTab);
+
+    // 6. GREY COMPRESSION LUG WITH ROUNDED TOP CORNERS & CENTER HOLE
+    const lugBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.65, 24), matGreyLug);
+    lugBarrel.position.set(-0.2, 0.25, 0.06);
+    gLug.add(lugBarrel);
+
+    const lugBridge = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.35, 0.40), matGreyLug);
+    lugBridge.position.set(-0.2, 0.56, 0.06);
+    gLug.add(lugBridge);
+
+    const palmShape = new THREE.Shape();
+    const hw = 0.23;
+    palmShape.moveTo(-hw, 0.0);
+    palmShape.lineTo(hw, 0.0);
+    palmShape.lineTo(hw, 0.34);
+    palmShape.absarc(0, 0.34, hw, 0, Math.PI, false);
+    palmShape.lineTo(-hw, 0.0);
+
+    const boltHole = new THREE.Path();
+    boltHole.absarc(0, 0.34, 0.115, 0, Math.PI * 2, true);
+    palmShape.holes.push(boltHole);
+
+    const palmGeo = new THREE.ExtrudeGeometry(palmShape, {
+      depth: 0.24,
+      bevelEnabled: true,
+      bevelThickness: 0.015,
+      bevelSize: 0.012,
+      bevelSegments: 2
+    });
+    palmGeo.translate(0, 0, -0.12);
+    palmGeo.rotateY(Math.PI / 2);
+
+    const lugPalm = new THREE.Mesh(palmGeo, matGreyLug);
+    lugPalm.position.set(-0.2, 0.66, 0.06);
+    gLug.add(lugPalm);
+
+    // 7. STRESS CONTROL CONE
+    const coneMesh = createHollowTube(0.47, 0.53, 0.41, 0.47, 1.05, matStressCone, 36);
+    coneMesh.position.set(-0.2, -1.15, 0.01);
+    gStressCone.add(coneMesh);
+
+    // 8. STRANDED COPPER CONDUCTOR
+    const conductor = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 1.9, 20), matCopper);
+    conductor.position.set(-0.2, -0.75, 0.05);
+    gConductor.add(conductor);
+
+    // 9. XLPE INSULATION & SEMI-CONDUCTIVE SCREEN
+    const xlpe = createHollowTube(0.38, 0.38, 0.31, 0.31, 1.15, matXLPE, 36);
+    xlpe.position.set(-0.2, -1.15, 0.02);
+    gXLPE.add(xlpe);
+
+    const semiCon = createHollowTube(0.42, 0.42, 0.36, 0.36, 0.52, matSemiCon, 36);
+    semiCon.position.set(-0.2, -1.86, 0.02);
+    gXLPE.add(semiCon);
+
+    // 10. RED CABLE JACKET & EXTERNAL BROWN EARTHING CABLE MOUNTED IN BLACK HOOK
+    const redJacket = createHollowTube(0.46, 0.46, 0.37, 0.37, 1.45, matRedJacket, 36);
+    redJacket.position.set(-0.2, -2.85, 0.04);
+    gRedJacket.add(redJacket);
+
+    const earthCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.48, -3.55, 0.05),
+      new THREE.Vector3(0.56, -1.60, 0.05),
+      new THREE.Vector3(0.53, -0.18, 0.05),
+      new THREE.Vector3(0.62, -0.05, 0.05)
+    ]);
+    const earthWire = new THREE.Mesh(new THREE.TubeGeometry(earthCurve, 32, 0.036, 12, false), matBrownEarth);
+    gRedJacket.add(earthWire);
+
+    // --- CONTROLS & ANIMATION ---
+    let progress = 1;
+    let target = null;
+    let bootCrossSection = true;
+
+    const btnExplode      = document.getElementById('btnExplode');
+    const btnAssemble     = document.getElementById('btnAssemble');
+    const btnCrossSection = document.getElementById('btnCrossSection');
+    const slider          = document.getElementById('slider');
+    const pct             = document.getElementById('pct');
+
+    function applyBootSectionState() {
+      matBootRubber.clippingPlanes = bootCrossSection ? [bootSectionPlane] : [];
+      matBootRubber.needsUpdate = true;
+      btnCrossSection.classList.toggle('active', bootCrossSection);
+      btnCrossSection.setAttribute('aria-pressed', String(bootCrossSection));
+    }
+
+    function syncButtons() {
+      btnExplode.classList.toggle('active', progress <= 0.02);
+      btnAssemble.classList.toggle('active', progress >= 0.98);
+    }
+
+    applyBootSectionState();
+
+    btnExplode.onclick  = () => { target = 0; };
+    btnAssemble.onclick = () => { target = 1; };
+    btnCrossSection.onclick = () => {
+      bootCrossSection = !bootCrossSection;
+      applyBootSectionState();
+    };
+    slider.oninput = (e) => {
+      target = null;
+      progress = e.target.value / 100;
+      syncButtons();
+    };
+
+    const ease  = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const partP = (s, e) => ease(Math.max(0, Math.min(1, (progress - s) / (e - s))));
+    const lerp  = (a, b, t) => a + (b - a) * t;
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+
+      if (target !== null) {
+        if (progress < target) progress = Math.min(target, progress + dt * 0.55);
+        else if (progress > target) progress = Math.max(target, progress - dt * 0.55);
+        else target = null;
+        syncButtons();
+      }
+
+      slider.value = Math.round(progress * 100);
+      pct.textContent = `${Math.round(progress * 100)}%`;
+
+      gBushing.position.x    = lerp(1.9,   0, partP(0.00, 0.16));
+      gRedJacket.position.y  = lerp(-2.2,  0, partP(0.10, 0.25));
+      gXLPE.position.y       = lerp(-1.5,  0, partP(0.20, 0.35));
+      gConductor.position.y  = lerp(-0.9,  0, partP(0.30, 0.45));
+      gStressCone.position.y = lerp(-0.6,  0, partP(0.40, 0.52));
+      gLug.position.y        = lerp(-1.35, 0, partP(0.50, 0.62));
+      gBootOuter.position.x  = lerp(-1.8,  0, partP(0.60, 0.72));
+      // 2-sided bolt moved clear out to the left of the rubber boot in exploded view
+      gBolt.position.x       = lerp(-4.65, 0, partP(0.70, 0.80));
+      gRedPlug.position.x    = lerp(-5.8,  0, partP(0.78, 0.88));
+      gBlackCover.position.x = lerp(-6.6,  0, partP(0.88, 1.00));
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate();
+  </script>
+</body>
+</html>

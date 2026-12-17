@@ -8,6 +8,18 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { overflow: hidden; background: #eef3f8; color: #0f172a; }
     #canvas-container { width: 100vw; height: 100vh; display: block; }
+    .top-logo {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+    }
     .bottom-ui {
       position: fixed;
       bottom: 28px;
@@ -81,6 +93,8 @@
   </style>
 </head>
 <body>
+
+  <img src="icon.png" alt="App Logo" class="top-logo" />
 
   <div class="bottom-ui">
     <div class="btn-row">
@@ -159,12 +173,6 @@
     rimLight.position.set(-5, -3, 8);
     scene.add(rimLight);
 
-    // Background grid
-    const grid = new THREE.GridHelper(22, 28, 0xcbd5e1, 0xdce5f0);
-    grid.rotation.x = Math.PI / 2;
-    grid.position.z = -2.8;
-    scene.add(grid);
-
     // Materials (dedicated material for black rubber boot so only the boot gets clipped)
     const matBootRubber   = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.7, side: THREE.DoubleSide });
     const matOuterRubber  = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.7, side: THREE.DoubleSide });
@@ -182,7 +190,6 @@
 
     const bootSectionPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02);
 
-    // Hollow 360-degree tube with wall thickness (open top & bottom)
     function createHollowTube(rTopOuter, rBotOuter, rTopInner, rBotInner, h, mat, seg = 48) {
       const group = new THREE.Group();
       const outer = new THREE.Mesh(new THREE.CylinderGeometry(rTopOuter, rBotOuter, h, seg, 1, true), mat);
@@ -210,7 +217,6 @@
       return group;
     }
 
-    // Part groups
     const gBushing      = new THREE.Group();
     const gRedPlug      = new THREE.Group();
     const gBolt         = new THREE.Group();
@@ -226,7 +232,6 @@
     scene.add(root);
     root.add(gBushing, gBootOuter, gRedPlug, gBolt, gBlackCover, gLug, gStressCone, gConductor, gXLPE, gRedJacket);
 
-    // 1. EQUIPMENT BUSHING, FLANGE, BOLTS & EXTENDED RED INSULATOR WITH SOLID FRONT FACE + FITTED BRASS HEX NUT
     const flange = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.28, 36), matSteel);
     flange.rotation.z = Math.PI / 2;
     flange.position.set(2.35, 1.0, 0);
@@ -286,7 +291,6 @@
     studTip.position.set(0.62, 1.0, 0.04);
     gBushing.add(studTip);
 
-    // 2. SINGLE INTEGRATED HOLLOW T-SHAPE RUBBER BOOT + OUTSIDE BLACK HOOK FOR EARTHING CABLE
     const hBoot = createHollowTube(0.84, 0.84, 0.70, 0.70, 3.65, matBootRubber, 48);
     hBoot.rotation.z = Math.PI / 2;
     hBoot.position.set(0.12, 1.0, 0.0);
@@ -300,7 +304,6 @@
     teeJointCollar.position.set(-0.2, 0.35, 0.0);
     gBootOuter.add(teeJointCollar);
 
-    // External black hook mounted on the right/outside wall of the vertical boot stem
     const hookBase = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.22, 0.18), matBootRubber);
     hookBase.position.set(0.45, -0.15, 0.05);
     gBootOuter.add(hookBase);
@@ -309,7 +312,6 @@
     hookLoop.position.set(0.53, -0.18, 0.05);
     gBootOuter.add(hookLoop);
 
-    // 3. SLIGHTLY CONICAL RED INSULATING REAR PLUG + BRASS HEX NUT
     const redPlugOuter = createHollowTube(0.66, 0.61, 0.54, 0.49, 1.48, matRedInsulator, 36);
     redPlugOuter.rotation.z = Math.PI / 2;
     redPlugOuter.position.set(-1.06, 1.0, 0.0);
@@ -340,7 +342,6 @@
     brassHexRecess.position.set(-1.83, 1.0, 0.0);
     gRedPlug.add(brassHexRecess);
 
-    // 4. 2-SIDED THREADED BOLT (Threaded both ends with smooth unthreaded middle section)
     const smoothCenterShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.56, 20), matSteel);
     smoothCenterShaft.rotation.z = Math.PI / 2;
     smoothCenterShaft.position.set(-0.22, 1.0, 0.06);
@@ -368,7 +369,6 @@
       gBolt.add(rRidge);
     }
 
-    // 5. BLACK RUBBER END COVER (Thick solid end cap so brass nut never shows through when assembled)
     const coverCupFull = new THREE.Group();
     const cupDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 0.22, 36), matOuterRubber);
     cupDisc.rotation.z = Math.PI / 2;
@@ -383,7 +383,6 @@
     pullTab.position.set(-1.92, 1.93, 0.0);
     gBlackCover.add(pullTab);
 
-    // 6. GREY COMPRESSION LUG WITH ROUNDED TOP CORNERS & CENTER HOLE
     const lugBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.65, 24), matGreyLug);
     lugBarrel.position.set(-0.2, 0.25, 0.06);
     gLug.add(lugBarrel);
@@ -418,17 +417,14 @@
     lugPalm.position.set(-0.2, 0.66, 0.06);
     gLug.add(lugPalm);
 
-    // 7. STRESS CONTROL CONE
     const coneMesh = createHollowTube(0.47, 0.53, 0.41, 0.47, 1.05, matStressCone, 36);
     coneMesh.position.set(-0.2, -1.15, 0.01);
     gStressCone.add(coneMesh);
 
-    // 8. STRANDED COPPER CONDUCTOR
     const conductor = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 1.9, 20), matCopper);
     conductor.position.set(-0.2, -0.75, 0.05);
     gConductor.add(conductor);
 
-    // 9. XLPE INSULATION & SEMI-CONDUCTIVE SCREEN
     const xlpe = createHollowTube(0.38, 0.38, 0.31, 0.31, 1.15, matXLPE, 36);
     xlpe.position.set(-0.2, -1.15, 0.02);
     gXLPE.add(xlpe);
@@ -437,7 +433,6 @@
     semiCon.position.set(-0.2, -1.86, 0.02);
     gXLPE.add(semiCon);
 
-    // 10. RED CABLE JACKET & EXTERNAL BROWN EARTHING CABLE MOUNTED IN BLACK HOOK
     const redJacket = createHollowTube(0.46, 0.46, 0.37, 0.37, 1.45, matRedJacket, 36);
     redJacket.position.set(-0.2, -2.85, 0.04);
     gRedJacket.add(redJacket);
@@ -451,7 +446,6 @@
     const earthWire = new THREE.Mesh(new THREE.TubeGeometry(earthCurve, 32, 0.036, 12, false), matBrownEarth);
     gRedJacket.add(earthWire);
 
-    // --- CONTROLS & ANIMATION ---
     let progress = 1;
     let target = null;
     let bootCrossSection = true;
@@ -509,28 +503,4 @@
       pct.textContent = `${Math.round(progress * 100)}%`;
 
       gBushing.position.x    = lerp(1.9,   0, partP(0.00, 0.16));
-      gRedJacket.position.y  = lerp(-2.2,  0, partP(0.10, 0.25));
-      gXLPE.position.y       = lerp(-1.5,  0, partP(0.20, 0.35));
-      gConductor.position.y  = lerp(-0.9,  0, partP(0.30, 0.45));
-      gStressCone.position.y = lerp(-0.6,  0, partP(0.40, 0.52));
-      gLug.position.y        = lerp(-1.35, 0, partP(0.50, 0.62));
-      gBootOuter.position.x  = lerp(-1.8,  0, partP(0.60, 0.72));
-      // 2-sided bolt moved clear out to the left of the rubber boot in exploded view
-      gBolt.position.x       = lerp(-4.65, 0, partP(0.70, 0.80));
-      gRedPlug.position.x    = lerp(-5.8,  0, partP(0.78, 0.88));
-      gBlackCover.position.x = lerp(-6.6,  0, partP(0.88, 1.00));
-
-      controls.update();
-      renderer.render(scene, camera);
-    }
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    animate();
-  </script>
-</body>
-</html>
+      gRedJacket.position.y  = ler

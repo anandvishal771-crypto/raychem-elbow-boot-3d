@@ -2,12 +2,85 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raychem Elbow Boot — 3D Hollow T-Boot Assembly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Raychem Elbow Boot — 3D Assembly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { overflow: hidden; background: #eef3f8; color: #0f172a; }
-    #canvas-container { width: 100vw; height: 100vh; display: block; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { overflow: hidden; background: #eef3f8; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; transition: background 0.35s ease; }
+
+    #canvas-container { position: relative; z-index: 2; width: 100vw; height: 100vh; display: block; touch-action: none; }
+
+    .intro-display-font {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 3px;
+      font-weight: 500;
+    }
+
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 10, 10, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 1;
+      transition: opacity 0.75s ease, visibility 0.75s ease, background 0.75s ease, backdrop-filter 0.75s ease;
+    }
+    #intro-overlay.logo-stage {
+      background: #ffffff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    #intro-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-title-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.45);
+      transition: opacity 0.75s ease, transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #intro-title-wrap.show { opacity: 1; transform: scale(1.06); }
+    #intro-title-wrap.fade-out { opacity: 0; transform: scale(1.15); }
+    #intro-title {
+      font-size: clamp(1.18rem, 4.5vw, 2.2rem);
+      color: #f8fafc;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+      line-height: 1.45;
+    }
+
+    #intro-logo-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transform: scale(0.36);
+      pointer-events: none;
+      transition: opacity 0.75s ease, transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #intro-logo-wrap.show { opacity: 1; transform: scale(1); }
+    #intro-logo { width: min(64vw, 250px); height: auto; object-fit: contain; }
+
     .top-logo {
       position: fixed;
       top: 12px;
@@ -15,122 +88,294 @@
       width: 28px;
       height: 28px;
       border-radius: 6px;
-      object-fit: cover;
-      z-index: 10;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+      object-fit: contain;
       background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      z-index: 10;
     }
-    .bottom-ui {
+
+    #button-name-toast {
       position: fixed;
-      bottom: 28px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%);
-      width: min(94vw, 640px);
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 12px 16px;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(17, 17, 17, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      letter-spacing: 0.6px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+    #button-name-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8;
+      display: none;
+    }
+    #labels-layer.visible { display: block; }
+    .part-pin {
+      position: fixed;
+      transform: translate(-50%, -100%);
+      background: rgba(17, 17, 17, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.66rem;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    #xyz-gizmo {
+      position: fixed;
+      right: 60px;
+      bottom: 34px;
+      width: 68px;
+      height: 68px;
+      z-index: 9;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #xyz-gizmo.intro-hidden { opacity: 0; }
+
+    .right-dock {
+      position: fixed;
+      right: 10px;
+      bottom: 32px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-      z-index: 10;
-    }
-    .btn-row {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
       align-items: center;
+      gap: 6px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
     }
-    button {
-      background: #1e293b;
-      color: #f8fafc;
+    .right-dock.intro-hidden { opacity: 0; pointer-events: none; }
+
+    #dockIconsGroup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      max-height: calc(100vh - 225px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      scrollbar-width: none;
+      padding: 4px 2px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: max-height 0.32s ease, opacity 0.22s ease, transform 0.28s ease;
+    }
+    #dockIconsGroup::-webkit-scrollbar { display: none; }
+    #dockIconsGroup.collapsed {
+      max-height: 0;
+      padding: 0;
+      opacity: 0;
+      transform: translateY(10px) scale(0.85);
+      pointer-events: none;
+    }
+
+    .triangle-toggle-btn {
+      width: 34px;
+      height: 22px;
       border: none;
-      width: 44px;
-      height: 40px;
-      border-radius: 10px;
+      background: transparent;
+      color: #111111;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      padding: 0;
+      transition: color 0.25s ease, transform 0.15s ease;
     }
-    button:hover { transform: translateY(-1px); }
-    button.active { background: #0284c7; }
-    button svg {
-      width: 20px;
-      height: 20px;
+    .triangle-toggle-btn:active { transform: scale(0.9); }
+    .triangle-toggle-btn svg {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.28s ease;
+    }
+    .triangle-toggle-btn.collapsed svg { transform: rotate(180deg); }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
+      border-radius: 19px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #111111;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
-    .slider-row {
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.active {
+      background: #f1f5f9;
+      color: #111111;
+      border: 1px solid #cbd5e1;
+    }
+    .icon-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .pill-slider-vertical {
+      position: relative;
+      width: 38px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 19px;
+      background: #111111;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       display: flex;
       align-items: center;
-      gap: 10px;
-      width: 100%;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #0f172a;
+      justify-content: center;
     }
-    input[type="range"] {
-      flex: 1;
-      width: 100%;
-      accent-color: #0284c7;
+    .pill-slider-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      background: #f1f5f9;
+      pointer-events: none;
+      transition: height 0.04s linear;
+    }
+    .pill-slider-input {
+      position: absolute;
+      width: 112px;
+      height: 38px;
+      transform: rotate(-90deg);
+      opacity: 0;
       cursor: pointer;
+      z-index: 2;
     }
+
     .credit-footer {
       position: fixed;
-      bottom: 7px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.75rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.76rem;
       font-weight: 500;
-      color: #475569;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #0f172a;
       z-index: 10;
       pointer-events: none;
-      letter-spacing: 0.2px;
+      white-space: nowrap;
+      transition: opacity 0.35s ease, color 0.35s ease;
     }
+    .credit-footer.intro-hidden { opacity: 0; }
   </style>
 </head>
 <body>
 
-  <img src="icon.png" alt="App Logo" class="top-logo" />
+  <div id="button-name-toast" aria-live="polite"></div>
 
-  <div class="bottom-ui">
-    <div class="btn-row">
-      <button id="btnExplode" title="Explode" aria-label="Explode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 3h6v6" />
-          <path d="M9 21H3v-6" />
-          <path d="M21 3l-7 7" />
-          <path d="M3 21l7-7" />
-        </svg>
-      </button>
-      <button id="btnAssemble" class="active" title="Assemble" aria-label="Assemble">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 14h6v6" />
-          <path d="M20 10h-6V4" />
-          <path d="M14 10l7-7" />
-          <path d="M3 21l7-7" />
-        </svg>
-      </button>
-      <button id="btnCrossSection" class="active" title="Cross-Section" aria-label="Cross-Section" aria-pressed="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v20" stroke-dasharray="3 3" />
-          <rect x="3" y="5" width="7" height="14" rx="1.5" />
-          <path d="M14 5h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
-        </svg>
-      </button>
+  <div id="intro-overlay">
+    <div id="intro-title-wrap">
+      <div id="intro-title" class="intro-display-font">MADE BY VISHAL ANAND</div>
     </div>
-    <div class="slider-row">
-      <span>Assembly</span>
-      <input type="range" id="slider" min="0" max="100" value="100" />
-      <span id="pct">100%</span>
+    <div id="intro-logo-wrap">
+      <img id="intro-logo" src="icon.png" alt="Raychem RPG Logo" onerror="this.style.display='none'" />
     </div>
   </div>
 
-  <div class="credit-footer">made by Vishal Anand</div>
+  <img src="icon.png" alt="Raychem Logo" class="top-logo" onerror="this.style.display='none'" />
+  <div id="labels-layer"></div>
+  <canvas id="xyz-gizmo" width="136" height="136" class="intro-hidden"></canvas>
 
+  <div id="rightDock" class="right-dock intro-hidden">
+    <div id="dockIconsGroup">
+      <button id="btnAutoRotate" class="icon-btn" data-name="Auto Rotate" title="Auto Rotate" aria-label="Auto Rotate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" />
+        </svg>
+      </button>
+      <button id="btnIso" class="icon-btn" data-name="Isometric View" title="Isometric View" aria-label="Isometric View">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l8 4.5v11L12 22l-8-4.5v-11L12 2z" /><path d="M12 22V11" /><path d="M20 6.5L12 11 4 6.5" />
+        </svg>
+      </button>
+      <button id="btnDragMode" class="icon-btn active" data-name="Drag Mode" title="Automatic Linear Drag Mode" aria-label="Toggle Drag Mode">
+        <svg id="iconLinear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" /><path d="M15 8l4 4-4 4" /><path d="M9 8l-4 4 4 4" />
+        </svg>
+        <svg id="iconFree" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20" /><path d="M2 12h20" /><path d="M9 5l3-3 3 3" /><path d="M9 19l3 3 3-3" /><path d="M5 9l-3 3 3 3" /><path d="M19 9l3 3-3 3" />
+        </svg>
+      </button>
+      <button id="btnExplodeAssemble" class="icon-btn active" data-name="Explode / Assemble" title="Explode View" aria-label="Explode or Assemble">
+        <svg id="iconAssemble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14h6v6" /><path d="M20 10h-6V4" /><path d="M14 10l7-7" /><path d="M3 21l7-7" />
+        </svg>
+        <svg id="iconExplode" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M21 3l-7 7" /><path d="M3 21l7-7" />
+        </svg>
+      </button>
+      <button id="btnCrossSection" class="icon-btn active" data-name="Cross-Section" title="Tap parts to toggle Cross-Section" aria-label="Cross-Section" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20" stroke-dasharray="3 3" /><rect x="3" y="5" width="7" height="14" rx="1.5" /><path d="M14 5h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
+        </svg>
+      </button>
+      <button id="btnWireframe" class="icon-btn" data-name="Wireframe" title="Wireframe Toggle" aria-label="Wireframe Toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" />
+        </svg>
+      </button>
+      <button id="btnXRay" class="icon-btn" data-name="Transparency" title="Tap parts to toggle transparency" aria-label="Transparent Part Mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+      <button id="btnLabels" class="icon-btn" data-name="Part Labels" title="Part Labels" aria-label="Part Labels">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" /><circle cx="7" cy="7" r="1.5" />
+        </svg>
+      </button>
+      <button id="btnIsolate" class="icon-btn" data-name="Isolate Part" title="Isolate Selected Part" aria-label="Isolate Selected Part" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" /><path d="M12 2v4" /><path d="M12 18v4" /><path d="M2 12h4" /><path d="M18 12h4" />
+        </svg>
+      </button>
+      <button id="btnBgGrid" class="icon-btn" data-name="3D Grid" title="3D Grid" aria-label="3D Grid" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 5h12l4 14H2L6 5z" /><path d="M12 5v14" /><path d="M4.2 11.5h15.6" /><path d="M9 5L6.5 19" /><path d="M15 5l2.5 14" />
+        </svg>
+      </button>
+    </div>
+
+    <button id="btnDockToggle" class="triangle-toggle-btn" data-name="Dock Toggle" title="Hide / Show Icons" aria-label="Hide or Show Icons" aria-expanded="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17L5 8h14l-7 9z" /></svg>
+    </button>
+
+    <div class="pill-slider-vertical" title="Slide to Explode / Assemble">
+      <div class="pill-slider-fill" id="sliderFill"></div>
+      <input type="range" id="slider" class="pill-slider-input" min="0" max="100" value="100" aria-label="Assembly Slider" />
+    </div>
+  </div>
+
+  <div id="creditFooter" class="credit-footer intro-hidden">Made by Vishal Anand</div>
   <div id="canvas-container"></div>
 
   <script type="importmap">
@@ -150,10 +395,10 @@
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xeef3f8);
 
-    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0.3, -0.35, 12.6);
+    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(9.2, 4.2, 12.8);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.localClippingEnabled = true;
@@ -161,32 +406,79 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.target.set(0.2, -0.35, 0);
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.6;
+    controls.target.set(0.0, -2.6, 0);
+    controls.update();
 
-    // Crisp technical lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    const gridHelper = new THREE.GridHelper(24, 30, 0x64748b, 0xcbd5e1);
+    gridHelper.position.y = -8.6;
+    gridHelper.visible = false;
+    scene.add(gridHelper);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambientLight);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
     keyLight.position.set(4, 6, 12);
     scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
+    const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.6);
     rimLight.position.set(-5, -3, 8);
     scene.add(rimLight);
 
-    // Materials (dedicated material for black rubber boot so only the boot gets clipped)
-    const matBootRubber   = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.7, side: THREE.DoubleSide });
-    const matOuterRubber  = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.7, side: THREE.DoubleSide });
-    const matRedInsulator = new THREE.MeshStandardMaterial({ color: 0x9b3a2e, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide });
+    // Coarse herringbone braided aluminum mesh texture so weaving is clearly visible
+    function createAluminumMeshTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#3b424a';
+      ctx.fillRect(0, 0, 256, 256);
+
+      const step = 32;
+      for (let y = -step; y < 256 + step; y += step) {
+        for (let x = -step; x < 256 + step; x += step) {
+          const alt = ((x + y) / step) % 2 === 0;
+          ctx.strokeStyle = alt ? '#e2e8f0' : '#64748b';
+          ctx.lineWidth = 9;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + step, y + step);
+          ctx.stroke();
+
+          ctx.strokeStyle = alt ? '#64748b' : '#f1f5f9';
+          ctx.lineWidth = 9;
+          ctx.beginPath();
+          ctx.moveTo(x + step, y);
+          ctx.lineTo(x, y + step);
+          ctx.stroke();
+        }
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1, 14);
+      return tex;
+    }
+
+    const aluminumMeshTex = createAluminumMeshTexture();
+
+    const matBootRubber   = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.68, side: THREE.DoubleSide });
+    const matOuterRubber  = new THREE.MeshStandardMaterial({ color: 0x20242a, roughness: 0.68, side: THREE.DoubleSide });
+    const matRedInsulator = new THREE.MeshStandardMaterial({ color: 0x9e3b2e, roughness: 0.44, metalness: 0.08, side: THREE.DoubleSide });
+    const matGreenCollar  = new THREE.MeshStandardMaterial({ color: 0x2e8555, roughness: 0.55, metalness: 0.12, side: THREE.DoubleSide });
     const matGoldBrass    = new THREE.MeshStandardMaterial({ color: 0xd4a63a, roughness: 0.3, metalness: 0.85, side: THREE.DoubleSide });
     const matCopper       = new THREE.MeshStandardMaterial({ color: 0xc2703d, roughness: 0.35, metalness: 0.85 });
-    const matGreyLug      = new THREE.MeshStandardMaterial({ color: 0x8b95a5, roughness: 0.38, metalness: 0.78 });
-    const matSteel        = new THREE.MeshStandardMaterial({ color: 0xb0bac6, roughness: 0.28, metalness: 0.88 });
-    const matDarkSteel    = new THREE.MeshStandardMaterial({ color: 0x525d6b, roughness: 0.38, metalness: 0.82 });
-    const matXLPE         = new THREE.MeshStandardMaterial({ color: 0xf4f7fb, roughness: 0.4, side: THREE.DoubleSide });
-    const matSemiCon      = new THREE.MeshStandardMaterial({ color: 0x2d3138, roughness: 0.8, side: THREE.DoubleSide });
-    const matStressCone   = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55, side: THREE.DoubleSide });
-    const matRedJacket    = new THREE.MeshStandardMaterial({ color: 0xc94a42, roughness: 0.55, side: THREE.DoubleSide });
-    const matBrownEarth   = new THREE.MeshStandardMaterial({ color: 0x8b4a24, roughness: 0.5, metalness: 0.25 });
+    const matAluminum     = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, roughness: 0.28, metalness: 0.82, side: THREE.DoubleSide });
+    const matAluminumMesh = new THREE.MeshStandardMaterial({ map: aluminumMeshTex, roughness: 0.36, metalness: 0.8, side: THREE.DoubleSide });
+    const matCastClamp    = new THREE.MeshStandardMaterial({ color: 0x9fa9b5, roughness: 0.44, metalness: 0.74, side: THREE.DoubleSide });
+    const matSteel        = new THREE.MeshStandardMaterial({ color: 0xd8dee6, roughness: 0.22, metalness: 0.92 });
+    const matDarkSteel    = new THREE.MeshStandardMaterial({ color: 0x3b424c, roughness: 0.45, metalness: 0.72, side: THREE.DoubleSide });
+    const matWhiteGreen   = new THREE.MeshStandardMaterial({ color: 0xdce7e1, roughness: 0.45, side: THREE.DoubleSide });
+    const matYellowBand   = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.45, side: THREE.DoubleSide });
+    const matRedJacket    = new THREE.MeshStandardMaterial({ color: 0xb84339, roughness: 0.56, side: THREE.DoubleSide });
+    const matBlackSleeve  = new THREE.MeshStandardMaterial({ color: 0x14171c, roughness: 0.58, metalness: 0.12, side: THREE.DoubleSide });
+    const matMasticTape   = new THREE.MeshStandardMaterial({ color: 0x262a30, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide });
+    const matGreySleeve   = new THREE.MeshStandardMaterial({ color: 0x6f757c, roughness: 0.42, metalness: 0.14, side: THREE.DoubleSide });
 
     const bootSectionPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.02);
 
@@ -217,290 +509,839 @@
       return group;
     }
 
-    const gBushing      = new THREE.Group();
-    const gRedPlug      = new THREE.Group();
-    const gBolt         = new THREE.Group();
-    const gBlackCover   = new THREE.Group();
-    const gBootOuter    = new THREE.Group();
-    const gLug          = new THREE.Group();
-    const gStressCone   = new THREE.Group();
-    const gConductor    = new THREE.Group();
-    const gXLPE         = new THREE.Group();
-    const gRedJacket    = new THREE.Group();
+    function createHexCrownRing(rInner, rWeb, rBoss, depth, mat) {
+      const shape = new THREE.Shape();
+      const lobes = 6;
+      const pts = [];
+      for (let i = 0; i < lobes; i++) {
+        const ang = (i / lobes) * Math.PI * 2;
+        pts.push(new THREE.Vector2(Math.cos(ang) * rBoss, Math.sin(ang) * rBoss));
+      }
+      shape.moveTo(pts[0].x, pts[0].y);
+      for (let i = 0; i < lobes; i++) {
+        const curr = pts[i];
+        const next = pts[(i + 1) % lobes];
+        const midAng = ((i + 0.5) / lobes) * Math.PI * 2;
+        const ctrl = new THREE.Vector2(Math.cos(midAng) * rWeb, Math.sin(midAng) * rWeb);
+        shape.quadraticCurveTo(ctrl.x, ctrl.y, next.x, next.y);
+      }
+      shape.closePath();
+
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, rInner, 0, Math.PI * 2, true);
+      shape.holes.push(hole);
+
+      for (let i = 0; i < lobes; i++) {
+        const ang = (i / lobes) * Math.PI * 2;
+        const boltHole = new THREE.Path();
+        boltHole.absarc(Math.cos(ang) * rBoss, Math.sin(ang) * rBoss, 0.115, 0, Math.PI * 2, true);
+        shape.holes.push(boltHole);
+      }
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: 0.04,
+        bevelSize: 0.03,
+        bevelSegments: 3,
+        curveSegments: 24
+      });
+      geo.translate(0, 0, -depth / 2);
+      geo.rotateY(Math.PI / 2);
+      return new THREE.Mesh(geo, mat);
+    }
+
+    function createM12HexNut(outerR, innerR, thickness, mat) {
+      const shape = new THREE.Shape();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const x = Math.cos(a) * outerR;
+        const y = Math.sin(a) * outerR;
+        if (i === 0) shape.moveTo(x, y);
+        else shape.lineTo(x, y);
+      }
+      shape.closePath();
+      const hole = new THREE.Path();
+      hole.absarc(0, 0, innerR, 0, Math.PI * 2, true);
+      shape.holes.push(hole);
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: thickness,
+        bevelEnabled: true,
+        bevelThickness: 0.015,
+        bevelSize: 0.012,
+        bevelSegments: 2
+      });
+      geo.translate(0, 0, -thickness / 2);
+      geo.rotateY(Math.PI / 2);
+      return new THREE.Mesh(geo, mat);
+    }
+
+    function createDetailedThreadedSection(xStart, length, baseR, threadR, turns, matCore, matThread) {
+      const grp = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(baseR, baseR, length, 24), matCore);
+      core.rotation.z = Math.PI / 2;
+      core.position.x = xStart + length / 2;
+      grp.add(core);
+
+      const pts = [];
+      const steps = turns * 18;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const angle = t * turns * Math.PI * 2;
+        const x = xStart + t * length;
+        const y = Math.cos(angle) * threadR;
+        const z = Math.sin(angle) * threadR;
+        pts.push(new THREE.Vector3(x, y, z));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const threadGeo = new THREE.TubeGeometry(curve, steps, 0.014, 6, false);
+      const threadMesh = new THREE.Mesh(threadGeo, matThread);
+      grp.add(threadMesh);
+      return grp;
+    }
+
+    function createSSVThreadBolt(length, minorR, majorR, pitchCount, matCore, matCrest) {
+      const grp = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(minorR, minorR, length, 20), matCore);
+      shaft.rotation.z = Math.PI / 2;
+      grp.add(shaft);
+
+      const pts = [];
+      const segs = pitchCount * 12;
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const angle = t * pitchCount * Math.PI * 2;
+        const x = (t - 0.5) * length;
+        const y = Math.cos(angle) * majorR;
+        const z = Math.sin(angle) * majorR;
+        pts.push(new THREE.Vector3(x, y, z));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const vThreadGeo = new THREE.TubeGeometry(curve, segs, 0.017, 4, false);
+      const vThread = new THREE.Mesh(vThreadGeo, matCrest);
+      grp.add(vThread);
+      return grp;
+    }
+
+    const gBushing      = new THREE.Group(); gBushing.userData.label = 'Bushing';
+    const gRedPlug      = new THREE.Group(); gRedPlug.userData.label = 'Red Plug';
+    const gM12Nut       = new THREE.Group(); gM12Nut.userData.label = 'M12 Hex Nut';
+    const gBolt         = new THREE.Group(); gBolt.userData.label = 'SS M12 Stud';
+    const gBlackCover   = new THREE.Group(); gBlackCover.userData.label = 'End Cover';
+    const gBootOuter    = new THREE.Group(); gBootOuter.userData.label = 'Rubber Boot';
+    const gGreySleeve   = new THREE.Group(); gGreySleeve.userData.label = 'Grey Collar Sleeve';
+    const gLug          = new THREE.Group(); gLug.userData.label = 'Compression Lug';
+    const gStressCone   = new THREE.Group(); gStressCone.userData.label = 'Stress Cone';
+    const gConductor    = new THREE.Group(); gConductor.userData.label = 'Conductor';
+    const gXLPE         = new THREE.Group(); gXLPE.userData.label = 'XLPE';
+    const gRedSleeve    = new THREE.Group(); gRedSleeve.userData.label = 'Red Sleeve';
+    const gRedJacket    = new THREE.Group(); gRedJacket.userData.label = 'HT Cable & Earthing';
+
+    gBushing.userData    = { ...gBushing.userData,    axis: 'x', explodeDir:  1, explodeSpan: 1.90,  start: 0.00, end: 0.14 };
+    gGreySleeve.userData = { ...gGreySleeve.userData, axis: 'y', explodeDir: -1, explodeSpan: 1.15,  start: 0.06, end: 0.18 };
+    gRedJacket.userData  = { ...gRedJacket.userData,  axis: 'y', explodeDir: -1, explodeSpan: 2.95,  start: 0.12, end: 0.25 };
+    gRedSleeve.userData  = { ...gRedSleeve.userData,  axis: 'y', explodeDir: -1, explodeSpan: 1.75,  start: 0.20, end: 0.34 };
+    gXLPE.userData       = { ...gXLPE.userData,       axis: 'y', explodeDir: -1, explodeSpan: 1.75,  start: 0.28, end: 0.42 };
+    gConductor.userData  = { ...gConductor.userData,  axis: 'y', explodeDir: -1, explodeSpan: 1.05,  start: 0.36, end: 0.50 };
+    gStressCone.userData = { ...gStressCone.userData, axis: 'y', explodeDir: -1, explodeSpan: 0.65,  start: 0.44, end: 0.55 };
+    gLug.userData        = { ...gLug.userData,        axis: 'y', explodeDir: -1, explodeSpan: 1.40,  start: 0.52, end: 0.64 };
+    gBootOuter.userData  = { ...gBootOuter.userData,  axis: 'x', explodeDir: -1, explodeSpan: 1.80,  start: 0.60, end: 0.72 };
+    gM12Nut.userData     = { ...gM12Nut.userData,     axis: 'x', explodeDir: -1, explodeSpan: 3.35,  start: 0.66, end: 0.75 };
+    gBolt.userData       = { ...gBolt.userData,       axis: 'x', explodeDir: -1, explodeSpan: 4.65,  start: 0.72, end: 0.82 };
+    gRedPlug.userData    = { ...gRedPlug.userData,    axis: 'x', explodeDir: -1, explodeSpan: 5.80,  start: 0.79, end: 0.89 };
+    gBlackCover.userData = { ...gBlackCover.userData, axis: 'x', explodeDir: -1, explodeSpan: 6.60,  start: 0.88, end: 1.00 };
+
+    const partGroups = [
+      gBushing, gBootOuter, gGreySleeve, gRedPlug, gM12Nut, gBolt, gBlackCover,
+      gLug, gStressCone, gConductor, gXLPE, gRedSleeve, gRedJacket
+    ];
 
     const root = new THREE.Group();
     scene.add(root);
-    root.add(gBushing, gBootOuter, gRedPlug, gBolt, gBlackCover, gLug, gStressCone, gConductor, gXLPE, gRedJacket);
+    partGroups.forEach(g => {
+      g.userData.manualOffset = new THREE.Vector3(0, 0, 0);
+      g.userData.isTransparent = false;
+      g.userData.isSectioned = (g === gBootOuter);
+      root.add(g);
+    });
 
-    const flange = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.28, 36), matSteel);
-    flange.rotation.z = Math.PI / 2;
-    flange.position.set(2.35, 1.0, 0);
-    gBushing.add(flange);
+    // 1. BUSHING
+    const greenCollar = createHollowTube(0.85, 1.48, 0.65, 0.65, 0.22, matGreenCollar, 48);
+    greenCollar.rotation.z = Math.PI / 2;
+    greenCollar.position.set(2.54, 1.0, 0);
+    gBushing.add(greenCollar);
 
-    for (let i = 0; i < 6; i++) {
-      const ang = (i / 6) * Math.PI * 2;
-      const fBolt = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.65, 6), matSteel);
-      fBolt.rotation.z = Math.PI / 2;
-      fBolt.position.set(2.35, 1.0 + Math.cos(ang) * 0.94, Math.sin(ang) * 0.94);
-      gBushing.add(fBolt);
-    }
-
-    const eqPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 1.35, 32), matSteel);
-    eqPipe.rotation.z = Math.PI / 2;
-    eqPipe.position.set(3.15, 1.0, 0);
-    gBushing.add(eqPipe);
-
-    const redBushingFullCyl = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.61, 0.70, 2.28, 36, 1, false),
-      matRedInsulator
-    );
+    const redBushingFullCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.61, 0.76, 1.86, 36, 1, false), matRedInsulator);
     redBushingFullCyl.rotation.z = Math.PI / 2;
-    redBushingFullCyl.position.set(1.06, 1.0, 0.0);
+    redBushingFullCyl.position.set(1.03, 1.0, 0.0);
     gBushing.add(redBushingFullCyl);
 
-    const redBushingSolidFrontDisc = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.61, 0.61, 0.08, 36),
-      matRedInsulator
-    );
-    redBushingSolidFrontDisc.rotation.z = Math.PI / 2;
-    redBushingSolidFrontDisc.position.set(-0.08, 1.0, 0.0);
-    gBushing.add(redBushingSolidFrontDisc);
+    const redInsulatorShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.97, 0.97, 0.30, 48), matRedInsulator);
+    redInsulatorShoulder.rotation.z = Math.PI / 2;
+    redInsulatorShoulder.position.set(2.04, 1.0, 0);
+    gBushing.add(redInsulatorShoulder);
 
+    const redInsulatorRearCircle = new THREE.Mesh(new THREE.CylinderGeometry(1.00, 1.00, 0.28, 48), matRedInsulator);
+    redInsulatorRearCircle.rotation.z = Math.PI / 2;
+    redInsulatorRearCircle.position.set(2.31, 1.0, 0);
+    gBushing.add(redInsulatorRearCircle);
+
+    const crownRing = createHexCrownRing(1.06, 1.32, 1.48, 0.17, matCastClamp);
+    crownRing.position.set(2.16, 1.0, 0);
+    gBushing.add(crownRing);
+
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2 + Math.PI / 6;
+      const by = 1.0 + Math.cos(ang) * 1.48;
+      const bz = Math.sin(ang) * 1.48;
+
+      const fBolt = createSSVThreadBolt(0.92, 0.088, 0.106, 12, matSteel, matDarkSteel);
+      fBolt.position.set(2.36, by, bz);
+      gBushing.add(fBolt);
+
+      const washer = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.055, 20), matSteel);
+      washer.rotation.z = Math.PI / 2;
+      washer.position.set(2.29, by, bz);
+      gBushing.add(washer);
+
+      const hexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.19, 6), matSteel);
+      hexNut.rotation.z = Math.PI / 2;
+      hexNut.position.set(2.41, by, bz);
+      gBushing.add(hexNut);
+    }
+
+    const eqPipe = createHollowTube(0.56, 0.56, 0.44, 0.44, 1.35, matSteel, 32);
+    eqPipe.rotation.z = Math.PI / 2;
+    eqPipe.position.set(3.25, 1.0, 0);
+    gBushing.add(eqPipe);
+
+    // Flush recessed dark bore plug near the front face so nothing behind shows through
+    const eqBoreFrontPlug = new THREE.Mesh(new THREE.CylinderGeometry(0.455, 0.455, 0.14, 32), matDarkSteel);
+    eqBoreFrontPlug.rotation.z = Math.PI / 2;
+    eqBoreFrontPlug.position.set(3.84, 1.0, 0);
+    gBushing.add(eqBoreFrontPlug);
+
+    const eqPipeFrontLip = createHollowTube(0.575, 0.56, 0.435, 0.44, 0.09, matSteel, 32);
+    eqPipeFrontLip.rotation.z = Math.PI / 2;
+    eqPipeFrontLip.position.set(3.89, 1.0, 0);
+    gBushing.add(eqPipeFrontLip);
+
+    const redBushingSolidFrontDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.61, 0.61, 0.08, 36), matRedInsulator);
+    redBushingSolidFrontDisc.rotation.z = Math.PI / 2; redBushingSolidFrontDisc.position.set(0.10, 1.0, 0.0); gBushing.add(redBushingSolidFrontDisc);
     const rightInsulatorBrassCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 32), matGoldBrass);
-    rightInsulatorBrassCollar.rotation.z = Math.PI / 2;
-    rightInsulatorBrassCollar.position.set(-0.08, 1.0, 0.0);
-    gBushing.add(rightInsulatorBrassCollar);
-
+    rightInsulatorBrassCollar.rotation.z = Math.PI / 2; rightInsulatorBrassCollar.position.set(0.10, 1.0, 0.0); gBushing.add(rightInsulatorBrassCollar);
     const rightInsulatorHexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.20, 6), matGoldBrass);
-    rightInsulatorHexNut.rotation.z = Math.PI / 2;
-    rightInsulatorHexNut.position.set(-0.11, 1.0, 0.0);
-    gBushing.add(rightInsulatorHexNut);
-
+    rightInsulatorHexNut.rotation.z = Math.PI / 2; rightInsulatorHexNut.position.set(0.07, 1.0, 0.0); gBushing.add(rightInsulatorHexNut);
     const rightInsulatorThreadHole = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.22, 16), matDarkSteel);
-    rightInsulatorThreadHole.rotation.z = Math.PI / 2;
-    rightInsulatorThreadHole.position.set(-0.12, 1.0, 0.0);
-    gBushing.add(rightInsulatorThreadHole);
-
+    rightInsulatorThreadHole.rotation.z = Math.PI / 2; rightInsulatorThreadHole.position.set(0.06, 1.0, 0.0); gBushing.add(rightInsulatorThreadHole);
     const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.55, 24), matCopper);
-    stud.rotation.z = Math.PI / 2;
-    stud.position.set(1.5, 1.0, 0.04);
-    gBushing.add(stud);
-
+    stud.rotation.z = Math.PI / 2; stud.position.set(1.6, 1.0, 0.04); gBushing.add(stud);
     const studTip = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.72, 20), matSteel);
-    studTip.rotation.z = Math.PI / 2;
-    studTip.position.set(0.62, 1.0, 0.04);
-    gBushing.add(studTip);
+    studTip.rotation.z = Math.PI / 2; studTip.position.set(0.72, 1.0, 0.04); gBushing.add(studTip);
 
-    const hBoot = createHollowTube(0.84, 0.84, 0.70, 0.70, 3.65, matBootRubber, 48);
-    hBoot.rotation.z = Math.PI / 2;
-    hBoot.position.set(0.12, 1.0, 0.0);
-    gBootOuter.add(hBoot);
+    // 2. BOOT + SIDE EARTHING BOSS
+    const hBoot = createHollowTube(0.84, 0.84, 0.70, 0.70, 3.90, matBootRubber, 48);
+    hBoot.rotation.z = Math.PI / 2; hBoot.position.set(-0.07, 1.0, 0.0); gBootOuter.add(hBoot);
 
     const vBoot = createHollowTube(0.68, 0.62, 0.56, 0.50, 2.65, matBootRubber, 48);
-    vBoot.position.set(-0.2, -0.775, 0.0);
-    gBootOuter.add(vBoot);
-
+    vBoot.position.set(-0.2, -0.775, 0.0); gBootOuter.add(vBoot);
     const teeJointCollar = createHollowTube(0.76, 0.72, 0.56, 0.54, 0.45, matBootRubber, 48);
-    teeJointCollar.position.set(-0.2, 0.35, 0.0);
-    gBootOuter.add(teeJointCollar);
+    teeJointCollar.position.set(-0.2, 0.35, 0.0); gBootOuter.add(teeJointCollar);
 
-    const hookBase = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.22, 0.18), matBootRubber);
-    hookBase.position.set(0.45, -0.15, 0.05);
-    gBootOuter.add(hookBase);
-
+    const earthBoss = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.30, 0.22), matBootRubber);
+    earthBoss.position.set(0.45, -0.22, 0.05); gBootOuter.add(earthBoss);
+    const earthBossBolt = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.14, 6), matSteel);
+    earthBossBolt.rotation.z = Math.PI / 2; earthBossBolt.position.set(0.55, -0.22, 0.05); gBootOuter.add(earthBossBolt);
     const hookLoop = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 12, 24), matBootRubber);
-    hookLoop.position.set(0.53, -0.18, 0.05);
-    gBootOuter.add(hookLoop);
+    hookLoop.position.set(0.52, -0.02, 0.05); gBootOuter.add(hookLoop);
 
-    const redPlugOuter = createHollowTube(0.66, 0.61, 0.54, 0.49, 1.48, matRedInsulator, 36);
-    redPlugOuter.rotation.z = Math.PI / 2;
-    redPlugOuter.position.set(-1.06, 1.0, 0.0);
-    gRedPlug.add(redPlugOuter);
+    // 2B. GREY STEPPED RUBBER COLLAR SLEEVE
+    const greyUpperStem = createHollowTube(0.51, 0.51, 0.462, 0.462, 2.36, matGreySleeve, 40);
+    greyUpperStem.position.set(-0.2, -0.96, 0.04);
+    gGreySleeve.add(greyUpperStem);
 
-    const redPlugBrassRim = createHollowTube(0.50, 0.46, 0.44, 0.40, 1.50, matGoldBrass, 36);
-    redPlugBrassRim.rotation.z = Math.PI / 2;
-    redPlugBrassRim.position.set(-1.06, 1.0, 0.01);
-    gRedPlug.add(redPlugBrassRim);
+    const greyCollarRidge = createHollowTube(0.565, 0.565, 0.462, 0.462, 0.14, matGreySleeve, 40);
+    greyCollarRidge.position.set(-0.2, -2.20, 0.04);
+    gGreySleeve.add(greyCollarRidge);
 
-    const redPlugInnerCore = createHollowTube(0.40, 0.37, 0.32, 0.29, 1.52, matRedInsulator, 36);
-    redPlugInnerCore.rotation.z = Math.PI / 2;
-    redPlugInnerCore.position.set(-1.06, 1.0, 0.02);
-    gRedPlug.add(redPlugInnerCore);
+    const greyLowerStem = createHollowTube(0.51, 0.51, 0.462, 0.462, 0.40, matGreySleeve, 40);
+    greyLowerStem.position.set(-0.2, -2.46, 0.04);
+    gGreySleeve.add(greyLowerStem);
 
+    // 3. RED PLUG
+    const redPlugOuter = createHollowTube(0.66, 0.61, 0.54, 0.49, 1.40, matRedInsulator, 36);
+    redPlugOuter.rotation.z = Math.PI / 2; redPlugOuter.position.set(-1.32, 1.0, 0.0); gRedPlug.add(redPlugOuter);
+    const redPlugBrassRim = createHollowTube(0.50, 0.46, 0.44, 0.40, 1.42, matGoldBrass, 36);
+    redPlugBrassRim.rotation.z = Math.PI / 2; redPlugBrassRim.position.set(-1.32, 1.0, 0.01); gRedPlug.add(redPlugBrassRim);
+    const redPlugInnerCore = createHollowTube(0.40, 0.37, 0.32, 0.29, 1.44, matRedInsulator, 36);
+    redPlugInnerCore.rotation.z = Math.PI / 2; redPlugInnerCore.position.set(-1.32, 1.0, 0.02); gRedPlug.add(redPlugInnerCore);
     const brassRingCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.12, 32), matGoldBrass);
-    brassRingCollar.rotation.z = Math.PI / 2;
-    brassRingCollar.position.set(-1.78, 1.0, 0.0);
-    gRedPlug.add(brassRingCollar);
-
+    brassRingCollar.rotation.z = Math.PI / 2; brassRingCollar.position.set(-1.98, 1.0, 0.0); gRedPlug.add(brassRingCollar);
     const brassHexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 6), matGoldBrass);
-    brassHexNut.rotation.z = Math.PI / 2;
-    brassHexNut.position.set(-1.82, 1.0, 0.0);
-    gRedPlug.add(brassHexNut);
-
+    brassHexNut.rotation.z = Math.PI / 2; brassHexNut.position.set(-2.02, 1.0, 0.0); gRedPlug.add(brassHexNut);
     const brassHexRecess = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 16), matDarkSteel);
-    brassHexRecess.rotation.z = Math.PI / 2;
-    brassHexRecess.position.set(-1.83, 1.0, 0.0);
-    gRedPlug.add(brassHexRecess);
+    brassHexRecess.rotation.z = Math.PI / 2; brassHexRecess.position.set(-2.03, 1.0, 0.0); gRedPlug.add(brassHexRecess);
 
-    const smoothCenterShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.56, 20), matSteel);
+    // 4. STAINLESS STEEL M12 DOUBLE-ENDED STUD & EXPLODABLE M12 HEX NUT
+    const smoothCenterShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.56, 24), matSteel);
     smoothCenterShaft.rotation.z = Math.PI / 2;
     smoothCenterShaft.position.set(-0.22, 1.0, 0.06);
     gBolt.add(smoothCenterShaft);
 
-    const leftThreadCore = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.54, 20), matSteel);
-    leftThreadCore.rotation.z = Math.PI / 2;
-    leftThreadCore.position.set(-0.77, 1.0, 0.06);
-    gBolt.add(leftThreadCore);
+    const leftThreads = createDetailedThreadedSection(-1.06, 0.56, 0.074, 0.090, 12, matSteel, matDarkSteel);
+    leftThreads.position.set(0, 1.0, 0.06);
+    gBolt.add(leftThreads);
 
-    const rightThreadCore = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.54, 20), matSteel);
-    rightThreadCore.rotation.z = Math.PI / 2;
-    rightThreadCore.position.set(0.33, 1.0, 0.06);
-    gBolt.add(rightThreadCore);
+    const rightThreads = createDetailedThreadedSection(0.06, 0.56, 0.074, 0.090, 12, matSteel, matDarkSteel);
+    rightThreads.position.set(0, 1.0, 0.06);
+    gBolt.add(rightThreads);
 
-    for (let i = 0; i < 8; i++) {
-      const lRidge = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.015, 10, 20), matDarkSteel);
-      lRidge.rotation.y = Math.PI / 2;
-      lRidge.position.set(-0.53 - i * 0.068, 1.0, 0.06);
-      gBolt.add(lRidge);
+    const leftTip = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.074, 0.045, 20), matSteel);
+    leftTip.rotation.z = Math.PI / 2;
+    leftTip.position.set(-1.08, 1.0, 0.06);
+    gBolt.add(leftTip);
 
-      const rRidge = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.015, 10, 20), matDarkSteel);
-      rRidge.rotation.y = Math.PI / 2;
-      rRidge.position.set(0.09 + i * 0.068, 1.0, 0.06);
-      gBolt.add(rRidge);
-    }
+    const rightTip = new THREE.Mesh(new THREE.CylinderGeometry(0.074, 0.056, 0.045, 20), matSteel);
+    rightTip.rotation.z = Math.PI / 2;
+    rightTip.position.set(0.64, 1.0, 0.06);
+    gBolt.add(rightTip);
 
+    const m12Nut = createM12HexNut(0.21, 0.088, 0.18, matSteel);
+    m12Nut.position.set(-0.46, 1.0, 0.06);
+    gM12Nut.add(m12Nut);
+
+    // 5. COVER
     const coverCupFull = new THREE.Group();
     const cupDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 0.22, 36), matOuterRubber);
-    cupDisc.rotation.z = Math.PI / 2;
-    cupDisc.position.set(-1.95, 1.0, 0.0);
+    cupDisc.rotation.z = Math.PI / 2; cupDisc.position.set(-2.18, 1.0, 0.0);
     const cupSkirt = createHollowTube(0.87, 0.87, 0.81, 0.81, 0.45, matOuterRubber, 36);
-    cupSkirt.rotation.z = Math.PI / 2;
-    cupSkirt.position.set(-1.66, 1.0, 0.0);
-    coverCupFull.add(cupDisc, cupSkirt);
-    gBlackCover.add(coverCupFull);
-
+    cupSkirt.rotation.z = Math.PI / 2; cupSkirt.position.set(-1.89, 1.0, 0.0);
+    coverCupFull.add(cupDisc, cupSkirt); gBlackCover.add(coverCupFull);
     const pullTab = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 10, 20), matOuterRubber);
-    pullTab.position.set(-1.92, 1.93, 0.0);
-    gBlackCover.add(pullTab);
+    pullTab.position.set(-2.15, 1.93, 0.0); gBlackCover.add(pullTab);
 
-    const lugBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.65, 24), matGreyLug);
-    lugBarrel.position.set(-0.2, 0.25, 0.06);
+    // 6. LUG
+    const lugBarrel = createHollowTube(0.215, 0.215, 0.19, 0.19, 0.72, matAluminum, 32);
+    lugBarrel.position.set(-0.2, 0.28, 0.05);
     gLug.add(lugBarrel);
 
-    const lugBridge = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.35, 0.40), matGreyLug);
-    lugBridge.position.set(-0.2, 0.56, 0.06);
-    gLug.add(lugBridge);
+    for (let i = 0; i < 2; i++) {
+      const crimpRing = createHollowTube(0.222, 0.222, 0.195, 0.195, 0.045, matDarkSteel, 6);
+      crimpRing.position.set(-0.2, 0.36 + i * 0.14, 0.05);
+      gLug.add(crimpRing);
+    }
 
-    const palmShape = new THREE.Shape();
-    const hw = 0.23;
-    palmShape.moveTo(-hw, 0.0);
-    palmShape.lineTo(hw, 0.0);
-    palmShape.lineTo(hw, 0.34);
-    palmShape.absarc(0, 0.34, hw, 0, Math.PI, false);
-    palmShape.lineTo(-hw, 0.0);
+    const crimpCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.215, 0.14, 28), matAluminum);
+    crimpCollar.position.set(-0.2, 0.62, 0.05);
+    gLug.add(crimpCollar);
 
-    const boltHole = new THREE.Path();
-    boltHole.absarc(0, 0.34, 0.115, 0, Math.PI * 2, true);
-    palmShape.holes.push(boltHole);
-
-    const palmGeo = new THREE.ExtrudeGeometry(palmShape, {
-      depth: 0.24,
-      bevelEnabled: true,
-      bevelThickness: 0.015,
-      bevelSize: 0.012,
-      bevelSegments: 2
-    });
-    palmGeo.translate(0, 0, -0.12);
-    palmGeo.rotateY(Math.PI / 2);
-
-    const lugPalm = new THREE.Mesh(palmGeo, matGreyLug);
-    lugPalm.position.set(-0.2, 0.66, 0.06);
+    const palmShape = new THREE.Shape(); const hw = 0.23;
+    palmShape.moveTo(-hw, 0.0); palmShape.lineTo(hw, 0.0); palmShape.lineTo(hw, 0.34);
+    palmShape.absarc(0, 0.34, hw, 0, Math.PI, false); palmShape.lineTo(-hw, 0.0);
+    const boltHole = new THREE.Path(); boltHole.absarc(0, 0.34, 0.115, 0, Math.PI * 2, true); palmShape.holes.push(boltHole);
+    const palmGeo = new THREE.ExtrudeGeometry(palmShape, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2 });
+    palmGeo.translate(0, 0, -0.12); palmGeo.rotateY(Math.PI / 2);
+    const lugPalm = new THREE.Mesh(palmGeo, matCopper);
+    lugPalm.position.set(-0.2, 0.64, 0.06);
     gLug.add(lugPalm);
 
-    const coneMesh = createHollowTube(0.47, 0.53, 0.41, 0.47, 1.05, matStressCone, 36);
-    coneMesh.position.set(-0.2, -1.15, 0.01);
-    gStressCone.add(coneMesh);
+    // 8. CONDUCTOR
+    const conductor = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 8.2, 20), matCopper);
+    conductor.position.set(-0.2, -3.85, 0.05); gConductor.add(conductor);
 
-    const conductor = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 1.9, 20), matCopper);
-    conductor.position.set(-0.2, -0.75, 0.05);
-    gConductor.add(conductor);
+    // 9. XLPE
+    const xlpe = createHollowTube(0.265, 0.265, 0.195, 0.195, 6.2, matWhiteGreen, 36);
+    xlpe.position.set(-0.2, -3.65, 0.05); gXLPE.add(xlpe);
 
-    const xlpe = createHollowTube(0.38, 0.38, 0.31, 0.31, 1.15, matXLPE, 36);
-    xlpe.position.set(-0.2, -1.15, 0.02);
-    gXLPE.add(xlpe);
+    const yellowBand = createHollowTube(0.295, 0.295, 0.24, 0.24, 0.18, matYellowBand, 36);
+    yellowBand.position.set(-0.2, -6.7, 0.05); gXLPE.add(yellowBand);
 
-    const semiCon = createHollowTube(0.42, 0.42, 0.36, 0.36, 0.52, matSemiCon, 36);
-    semiCon.position.set(-0.2, -1.86, 0.02);
-    gXLPE.add(semiCon);
+    // 10. RED SLEEVE
+    const redSleeveUpper = createHollowTube(0.458, 0.458, 0.418, 0.418, 2.57, matRedJacket, 36);
+    redSleeveUpper.position.set(-0.2, -1.86, 0.04);
+    gRedSleeve.add(redSleeveUpper);
 
-    const redJacket = createHollowTube(0.46, 0.46, 0.37, 0.37, 1.45, matRedJacket, 36);
-    redJacket.position.set(-0.2, -2.85, 0.04);
-    gRedJacket.add(redJacket);
+    const redSleeveTaper = createHollowTube(0.458, 0.438, 0.418, 0.398, 0.24, matRedJacket, 36);
+    redSleeveTaper.position.set(-0.2, -3.26, 0.04);
+    gRedSleeve.add(redSleeveTaper);
+
+    const aluminumScreenBand = createHollowTube(0.44, 0.44, 0.41, 0.41, 0.14, matAluminum, 36);
+    aluminumScreenBand.position.set(-0.2, -0.64, 0.04);
+    gRedSleeve.add(aluminumScreenBand);
+
+    // 11. HT CABLE & EARTHING
+    const semiCon = createHollowTube(0.418, 0.418, 0.24, 0.24, 3.40, matBlackSleeve, 36);
+    semiCon.position.set(-0.2, -2.275, 0.04); gRedJacket.add(semiCon);
+
+    const blackCableSheath = createHollowTube(0.438, 0.438, 0.398, 0.398, 5.4, matBlackSleeve, 36);
+    blackCableSheath.position.set(-0.2, -6.05, 0.04);
+    gRedJacket.add(blackCableSheath);
+
+    const masticJunctionCollar = createHollowTube(0.462, 0.458, 0.418, 0.418, 0.16, matMasticTape, 36);
+    masticJunctionCollar.position.set(-0.2, -3.38, 0.04);
+    gRedJacket.add(masticJunctionCollar);
+
+    function createM10AluminumLugGroup() {
+      const grp = new THREE.Group();
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.082, 0.20, 18), matAluminum);
+      barrel.position.set(0, 0.10, 0);
+      grp.add(barrel);
+
+      const ringShape = new THREE.Shape();
+      ringShape.absarc(0, 0.28, 0.11, 0, Math.PI * 2, false);
+      const m10Hole = new THREE.Path();
+      m10Hole.absarc(0, 0.28, 0.048, 0, Math.PI * 2, true);
+      ringShape.holes.push(m10Hole);
+      const ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.004, bevelSegments: 2, curveSegments: 22 });
+      ringGeo.translate(0, 0, -0.0225);
+      ringGeo.rotateY(Math.PI / 2);
+      const ringLug = new THREE.Mesh(ringGeo, matAluminum);
+      grp.add(ringLug);
+      return grp;
+    }
 
     const earthCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.48, -3.55, 0.05),
-      new THREE.Vector3(0.56, -1.60, 0.05),
-      new THREE.Vector3(0.53, -0.18, 0.05),
-      new THREE.Vector3(0.62, -0.05, 0.05)
-    ]);
-    const earthWire = new THREE.Mesh(new THREE.TubeGeometry(earthCurve, 32, 0.036, 12, false), matBrownEarth);
-    gRedJacket.add(earthWire);
+      new THREE.Vector3(-0.01, -3.34, 0.425),
+      new THREE.Vector3(0.00, -3.45, 0.464),
+      new THREE.Vector3(0.04, -4.85, 0.466),
+      new THREE.Vector3(0.07, -6.85, 0.464),
+      new THREE.Vector3(0.09, -8.65, 0.460)
+    ], false, 'centripetal');
+    const meshPoints = earthCurve.getPoints(64);
+    const meshWidth = 0.165;
+    const meshPositions = [];
+    const meshUvs = [];
+    const meshIndices = [];
+    for (let i = 0; i < meshPoints.length; i++) {
+      const p = meshPoints[i];
+      const tangent = earthCurve.getTangent(i / (meshPoints.length - 1)).normalize();
+      const side = new THREE.Vector3().crossVectors(tangent, new THREE.Vector3(0, 0, 1)).normalize();
+      if (side.lengthSq() < 0.01) side.set(1, 0, 0);
+      const half = meshWidth * 0.5;
+      meshPositions.push(p.x - side.x * half, p.y - side.y * half, p.z - side.z * half);
+      meshPositions.push(p.x + side.x * half, p.y + side.y * half, p.z + side.z * half);
+      const v = i / (meshPoints.length - 1);
+      meshUvs.push(0, v, 1, v);
+      if (i < meshPoints.length - 1) {
+        const a = i * 2;
+        meshIndices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      }
+    }
+    const meshGeo = new THREE.BufferGeometry();
+    meshGeo.setAttribute('position', new THREE.Float32BufferAttribute(meshPositions, 3));
+    meshGeo.setAttribute('uv', new THREE.Float32BufferAttribute(meshUvs, 2));
+    meshGeo.setIndex(meshIndices);
+    meshGeo.computeVertexNormals();
+    const flatEarthMesh = new THREE.Mesh(meshGeo, matAluminumMesh);
+    gRedJacket.add(flatEarthMesh);
 
-    let progress = 1;
-    let target = null;
-    let bootCrossSection = true;
+    const endLug = createM10AluminumLugGroup();
+    endLug.position.set(0.09, -8.65, 0.460);
+    endLug.rotation.z = Math.PI - 0.06;
+    gRedJacket.add(endLug);
 
-    const btnExplode      = document.getElementById('btnExplode');
-    const btnAssemble     = document.getElementById('btnAssemble');
+    const allMeshMaterials = [];
+    partGroups.forEach(group => {
+      group.traverse(child => {
+        if (child.isMesh) {
+          child.material = child.material.clone();
+          child.userData.partGroup = group;
+          allMeshMaterials.push(child.material);
+        }
+      });
+    });
+
+    function setGroupTransparency(group, makeTransparent) {
+      group.userData.isTransparent = makeTransparent;
+      group.traverse(child => {
+        if (child.isMesh) {
+          child.material.transparent = makeTransparent;
+          child.material.opacity = makeTransparent ? 0.25 : 1.0;
+          child.material.depthWrite = !makeTransparent;
+          child.material.needsUpdate = true;
+        }
+      });
+    }
+
+    function applyGroupSection(group, enableSection) {
+      group.userData.isSectioned = enableSection;
+      group.traverse(child => {
+        if (child.isMesh) {
+          child.material.clippingPlanes = enableSection ? [bootSectionPlane] : [];
+          child.material.needsUpdate = true;
+        }
+      });
+    }
+
+    const labelsLayer = document.getElementById('labels-layer');
+    const pinMap = new Map();
+    partGroups.forEach(group => {
+      const pin = document.createElement('div');
+      pin.className = 'part-pin';
+      pin.textContent = group.userData.label;
+      labelsLayer.appendChild(pin);
+      pinMap.set(group, pin);
+    });
+
+    const toastEl = document.getElementById('button-name-toast');
+    let toastTimer = null;
+    function showButtonName(name) {
+      if (!name) return;
+      toastEl.textContent = name;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1400);
+    }
+
+    document.querySelectorAll('.right-dock button[data-name]').forEach(btn => {
+      btn.addEventListener('click', () => showButtonName(btn.dataset.name));
+    });
+
+    let isLinearDrag = true;
+    let isolateMode = false;
+    let isolatedPart = null;
+    let transparencyMode = false;
+    let progress = 1, target = null, bootCrossSection = true, isExplodedState = false;
+    let wireframeOn = false, labelsOn = false, gridOn = false;
+
+    const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const partP = (group, p = progress) => ease(Math.max(0, Math.min(1, (p - group.userData.start) / (group.userData.end - group.userData.start))));
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function getBaseAxisOffset(group, p = progress) {
+      return lerp(group.userData.explodeSpan, 0, partP(group, p)) * group.userData.explodeDir;
+    }
+
+    function clampManualOffset(group, offsetVec, p = progress) {
+      const axis = group.userData.axis;
+      const dir = group.userData.explodeDir;
+      const base = getBaseAxisOffset(group, p);
+      const total = base + offsetVec[axis];
+      const clampedTotal = dir > 0 ? Math.max(0, total) : Math.min(0, total);
+      offsetVec[axis] = clampedTotal - base;
+      return offsetVec;
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const dragPlane = new THREE.Plane();
+    const intersectPoint = new THREE.Vector3();
+    const dragOffset = new THREE.Vector3();
+    let draggingPart = null, pointerDownPos = { x: 0, y: 0 }, hasMoved = false;
+
+    function updatePointer(e) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
+    function applyIsolation() {
+      partGroups.forEach(g => {
+        g.visible = !isolateMode || !isolatedPart || g === isolatedPart;
+      });
+      const btnIsolate = document.getElementById('btnIsolate');
+      btnIsolate.classList.toggle('active', isolateMode);
+      btnIsolate.setAttribute('aria-pressed', String(isolateMode));
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (e.target !== renderer.domElement) return;
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      hasMoved = false;
+      updatePointer(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(root.children, true);
+      if (hits.length > 0) {
+        const hitGroup = hits[0].object.userData.partGroup;
+        if (hitGroup) {
+          draggingPart = hitGroup;
+          controls.enabled = false;
+          const camDir = new THREE.Vector3();
+          camera.getWorldDirection(camDir);
+          dragPlane.setFromNormalAndCoplanarPoint(camDir, hits[0].point);
+          raycaster.ray.intersectPlane(dragPlane, intersectPoint);
+          dragOffset.copy(intersectPoint).sub(hitGroup.userData.manualOffset);
+        }
+      }
+    });
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 6) hasMoved = true;
+      if (draggingPart && hasMoved) {
+        updatePointer(e);
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.ray.intersectPlane(dragPlane, intersectPoint)) {
+          const newOffset = intersectPoint.sub(dragOffset);
+          const candidate = draggingPart.userData.manualOffset.clone();
+          if (isLinearDrag) {
+            if (draggingPart.userData.axis === 'x') candidate.set(newOffset.x, 0, 0);
+            else candidate.set(0, newOffset.y, 0);
+          } else {
+            candidate.copy(newOffset);
+          }
+          clampManualOffset(draggingPart, candidate, progress);
+          draggingPart.userData.manualOffset.copy(candidate);
+        }
+      }
+    });
+
+    renderer.domElement.addEventListener('pointerup', () => {
+      if (draggingPart) {
+        const clickedPart = draggingPart;
+        const wasClick = !hasMoved;
+        draggingPart = null;
+        controls.enabled = true;
+        if (wasClick) {
+          if (isolateMode) {
+            isolatedPart = (isolatedPart === clickedPart) ? null : clickedPart;
+            applyIsolation();
+          } else if (transparencyMode) {
+            setGroupTransparency(clickedPart, !clickedPart.userData.isTransparent);
+          } else if (bootCrossSection) {
+            applyGroupSection(clickedPart, !clickedPart.userData.isSectioned);
+          } else {
+            setExplodeAssembleState(progress > 0.5);
+          }
+        }
+      }
+    });
+
+    const btnAutoRotate = document.getElementById('btnAutoRotate');
+    const btnIso = document.getElementById('btnIso');
+    const btnDragMode = document.getElementById('btnDragMode');
+    const iconLinear = document.getElementById('iconLinear');
+    const iconFree = document.getElementById('iconFree');
+    const btnExplodeAssemble = document.getElementById('btnExplodeAssemble');
+    const iconAssemble = document.getElementById('iconAssemble');
+    const iconExplode = document.getElementById('iconExplode');
     const btnCrossSection = document.getElementById('btnCrossSection');
-    const slider          = document.getElementById('slider');
-    const pct             = document.getElementById('pct');
+    const btnWireframe = document.getElementById('btnWireframe');
+    const btnXRay = document.getElementById('btnXRay');
+    const btnLabels = document.getElementById('btnLabels');
+    const btnIsolate = document.getElementById('btnIsolate');
+    const btnBgGrid = document.getElementById('btnBgGrid');
+    const btnDockToggle = document.getElementById('btnDockToggle');
+    const dockIconsGroup = document.getElementById('dockIconsGroup');
+    const slider = document.getElementById('slider');
+    const sliderFill = document.getElementById('sliderFill');
 
     function applyBootSectionState() {
-      matBootRubber.clippingPlanes = bootCrossSection ? [bootSectionPlane] : [];
-      matBootRubber.needsUpdate = true;
+      bootSectionPlane.normal.set(0, 0, -1);
+      bootSectionPlane.constant = 0.02;
+      partGroups.forEach(group => {
+        applyGroupSection(group, Boolean(group.userData.isSectioned));
+      });
       btnCrossSection.classList.toggle('active', bootCrossSection);
       btnCrossSection.setAttribute('aria-pressed', String(bootCrossSection));
     }
 
-    function syncButtons() {
-      btnExplode.classList.toggle('active', progress <= 0.02);
-      btnAssemble.classList.toggle('active', progress >= 0.98);
+    function renderExplodeAssembleIcon() {
+      iconAssemble.style.display = isExplodedState ? 'none' : 'block';
+      iconExplode.style.display = isExplodedState ? 'block' : 'none';
+      btnExplodeAssemble.title = isExplodedState ? 'Assemble View' : 'Explode View';
+    }
+
+    function setExplodeAssembleState(explode) {
+      isExplodedState = explode;
+      renderExplodeAssembleIcon();
+      if (explode) target = 0;
+      else {
+        target = 1;
+        partGroups.forEach(g => g.userData.manualOffset.set(0, 0, 0));
+      }
     }
 
     applyBootSectionState();
+    renderExplodeAssembleIcon();
 
-    btnExplode.onclick  = () => { target = 0; };
-    btnAssemble.onclick = () => { target = 1; };
+    btnAutoRotate.onclick = () => { controls.autoRotate = !controls.autoRotate; btnAutoRotate.classList.toggle('active', controls.autoRotate); };
+    btnIso.onclick = () => { camera.position.set(9.2, 4.2, 12.8); controls.target.set(0.0, -2.6, 0); controls.update(); };
+    btnDragMode.onclick = () => {
+      isLinearDrag = !isLinearDrag;
+      iconLinear.style.display = isLinearDrag ? 'block' : 'none';
+      iconFree.style.display = isLinearDrag ? 'none' : 'block';
+      btnDragMode.classList.toggle('active', isLinearDrag);
+    };
+    btnExplodeAssemble.onclick = () => setExplodeAssembleState(!isExplodedState);
     btnCrossSection.onclick = () => {
       bootCrossSection = !bootCrossSection;
-      applyBootSectionState();
+      btnCrossSection.classList.toggle('active', bootCrossSection);
+      btnCrossSection.setAttribute('aria-pressed', String(bootCrossSection));
+      if (!bootCrossSection) {
+        partGroups.forEach(g => applyGroupSection(g, false));
+      }
     };
+    btnWireframe.onclick = () => {
+      wireframeOn = !wireframeOn;
+      allMeshMaterials.forEach(m => { m.wireframe = wireframeOn; m.needsUpdate = true; });
+      btnWireframe.classList.toggle('active', wireframeOn);
+    };
+    btnXRay.onclick = () => {
+      transparencyMode = !transparencyMode;
+      btnXRay.classList.toggle('active', transparencyMode);
+      btnXRay.setAttribute('aria-pressed', String(transparencyMode));
+      if (!transparencyMode) {
+        partGroups.forEach(g => setGroupTransparency(g, false));
+      }
+    };
+    btnLabels.onclick = () => {
+      labelsOn = !labelsOn;
+      labelsLayer.classList.toggle('visible', labelsOn);
+      btnLabels.classList.toggle('active', labelsOn);
+    };
+    btnIsolate.onclick = () => {
+      isolateMode = !isolateMode;
+      isolatedPart = null;
+      applyIsolation();
+    };
+    btnBgGrid.onclick = () => {
+      gridOn = !gridOn;
+      gridHelper.visible = gridOn;
+      btnBgGrid.classList.toggle('active', gridOn);
+      btnBgGrid.setAttribute('aria-pressed', String(gridOn));
+    };
+
+    btnDockToggle.onclick = () => {
+      const isCollapsed = dockIconsGroup.classList.toggle('collapsed');
+      btnDockToggle.classList.toggle('collapsed', isCollapsed);
+      btnDockToggle.setAttribute('aria-expanded', String(!isCollapsed));
+    };
+
     slider.oninput = (e) => {
       target = null;
       progress = e.target.value / 100;
-      syncButtons();
+      isExplodedState = progress <= 0.5;
+      renderExplodeAssembleIcon();
+      sliderFill.style.height = `${Math.round(progress * 100)}%`;
+      if (progress >= 0.99) partGroups.forEach(g => g.userData.manualOffset.set(0, 0, 0));
     };
 
-    const ease  = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const partP = (s, e) => ease(Math.max(0, Math.min(1, (progress - s) / (e - s))));
-    const lerp  = (a, b, t) => a + (b - a) * t;
+    window.addEventListener('load', () => {
+      const overlay = document.getElementById('intro-overlay');
+      const titleWrap = document.getElementById('intro-title-wrap');
+      const logoWrap = document.getElementById('intro-logo-wrap');
+      const rightDock = document.getElementById('rightDock');
+      const creditFooter = document.getElementById('creditFooter');
+      const xyzGizmo = document.getElementById('xyz-gizmo');
+
+      requestAnimationFrame(() => titleWrap.classList.add('show'));
+      setTimeout(() => { titleWrap.classList.remove('show'); titleWrap.classList.add('fade-out'); }, 1900);
+      setTimeout(() => { overlay.classList.add('logo-stage'); logoWrap.classList.add('show'); }, 2650);
+      setTimeout(() => {
+        overlay.classList.add('hide');
+        rightDock.classList.remove('intro-hidden');
+        creditFooter.classList.remove('intro-hidden');
+        xyzGizmo.classList.remove('intro-hidden');
+      }, 4550);
+    });
+
+    const gizmoCanvas = document.getElementById('xyz-gizmo');
+    const gCtx = gizmoCanvas.getContext('2d');
+    const camQuatInv = new THREE.Quaternion();
+    const gizmoAxes = [
+      { label: 'X', vec: new THREE.Vector3(1, 0, 0), color: '#ef4444' },
+      { label: 'Y', vec: new THREE.Vector3(0, 1, 0), color: '#22c55e' },
+      { label: 'Z', vec: new THREE.Vector3(0, 0, 1), color: '#3b82f6' }
+    ];
+
+    function drawXYZGizmo() {
+      const w = gizmoCanvas.width, h = gizmoCanvas.height;
+      const cx = w / 2, cy = h / 2, len = 42;
+      gCtx.clearRect(0, 0, w, h);
+
+      camQuatInv.copy(camera.quaternion).invert();
+      const projected = gizmoAxes.map(a => {
+        const v = a.vec.clone().applyQuaternion(camQuatInv);
+        return { label: a.label, x: v.x, y: v.y, z: v.z, color: a.color };
+      }).sort((a, b) => a.z - b.z);
+
+      projected.forEach(p => {
+        const ex = cx + p.x * len;
+        const ey = cy - p.y * len;
+
+        gCtx.beginPath();
+        gCtx.moveTo(cx, cy);
+        gCtx.lineTo(ex, ey);
+        gCtx.strokeStyle = p.color;
+        gCtx.lineWidth = 4.5;
+        gCtx.lineCap = 'round';
+        gCtx.stroke();
+
+        gCtx.beginPath();
+        gCtx.arc(ex, ey, 11, 0, Math.PI * 2);
+        gCtx.fillStyle = p.color;
+        gCtx.fill();
+
+        gCtx.fillStyle = '#ffffff';
+        gCtx.font = 'bold 13px system-ui, sans-serif';
+        gCtx.textAlign = 'center';
+        gCtx.textBaseline = 'middle';
+        gCtx.fillText(p.label, ex, ey + 0.5);
+      });
+
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, 4, 0, Math.PI * 2);
+      gCtx.fillStyle = '#0f172a';
+      gCtx.fill();
+    }
 
     const clock = new THREE.Clock();
+    const box = new THREE.Box3();
+    const center = new THREE.Vector3();
+
+    function updateLabels() {
+      if (!labelsOn) return;
+      partGroups.forEach(group => {
+        const pin = pinMap.get(group);
+        if (!group.visible) { pin.style.display = 'none'; return; }
+        box.setFromObject(group);
+        box.getCenter(center);
+        center.y = box.max.y + 0.18;
+        center.project(camera);
+        if (center.z > 1) { pin.style.display = 'none'; return; }
+        pin.style.display = 'block';
+        pin.style.left = `${(center.x * 0.5 + 0.5) * window.innerWidth}px`;
+        pin.style.top = `${(-center.y * 0.5 + 0.5) * window.innerHeight}px`;
+      });
+    }
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = clock.getDelta();
-
       if (target !== null) {
         if (progress < target) progress = Math.min(target, progress + dt * 0.55);
         else if (progress > target) progress = Math.max(target, progress - dt * 0.55);
         else target = null;
-        syncButtons();
       }
 
-      slider.value = Math.round(progress * 100);
-      pct.textContent = `${Math.round(progress * 100)}%`;
+      const pctVal = Math.round(progress * 100);
+      slider.value = pctVal;
+      sliderFill.style.height = `${pctVal}%`;
 
-      gBushing.position.x    = lerp(1.9,   0, partP(0.00, 0.16));
-      gRedJacket.position.y  = ler
+      partGroups.forEach(group => {
+        clampManualOffset(group, group.userData.manualOffset, progress);
+        const base = getBaseAxisOffset(group, progress);
+        const m = group.userData.manualOffset;
+        if (group.userData.axis === 'x') {
+          group.position.set(base + m.x, m.y, m.z);
+        } else {
+          group.position.set(m.x, base + m.y, m.z);
+        }
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateLabels();
+      drawXYZGizmo();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate();
+  </script>
+</body>
+</html>

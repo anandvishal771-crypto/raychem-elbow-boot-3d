@@ -1,8 +1,11 @@
 {
-  "appId": "com.vishalanand.raychemelbowboot3d",
-  "appName": "Raychem Elbow Boot 3D",
+  "appId": "com.vishalanand.raychemelbowboot",
+  "appName": "Raychem Elbow Boot",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
   }
 }

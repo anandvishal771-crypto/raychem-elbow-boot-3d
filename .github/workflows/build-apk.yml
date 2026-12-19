@@ -84,6 +84,49 @@ jobs:
       - name: Sync Capacitor Android
         run: npx cap sync android
 
+      - name: Patch MainActivity for Edge Swipe Quit Modal
+        run: |
+          MAIN_ACTIVITY="android/app/src/main/java/com/vishalanand/raychemelbowboot/MainActivity.java"
+          mkdir -p "$(dirname "$MAIN_ACTIVITY")"
+          cat << 'EOF' > "$MAIN_ACTIVITY"
+          package com.vishalanand.raychemelbowboot;
+
+          import android.os.Bundle;
+          import androidx.activity.OnBackPressedCallback;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            protected void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+
+              getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                    getBridge().getWebView().post(() ->
+                      getBridge().getWebView().evaluateJavascript(
+                        "if (typeof window.triggerAppQuitModal === 'function') { window.triggerAppQuitModal(); }",
+                        null
+                      )
+                    );
+                  }
+                }
+              });
+            }
+          }
+          EOF
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            python3 -c "
+            p = '$MANIFEST'
+            s = open(p, encoding='utf-8').read()
+            s = s.replace('android:enableOnBackInvokedCallback=\"true\"', 'android:enableOnBackInvokedCallback=\"false\"')
+            open(p, 'w', encoding='utf-8').write(s)
+            "
+          fi
+
       - name: Build Debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug --max-workers=2

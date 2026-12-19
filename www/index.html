@@ -1689,7 +1689,7 @@
     btnCloseDonateQr.addEventListener('click', closeDonateQr);
     donateOverlay.addEventListener('click', (e) => { if (e.target === donateOverlay) closeDonateQr(); });
 
-    // Native MainActivity + Capacitor App + History Edge-Swipe Quit Handler
+    // Native MainActivity + Capacitor App + History Back Handler Only
     window.triggerAppQuitModal = function () {
       const introOverlay = document.getElementById('intro-overlay');
       if (introOverlay && !introOverlay.classList.contains('hide')) return;
@@ -1728,29 +1728,6 @@
         window.triggerAppQuitModal();
       });
     } catch (_) {}
-
-    const EDGE_SWIPE_ZONE = 64;
-    let edgeSwipeStart = null;
-    window.addEventListener('pointerdown', (e) => {
-      if (isCloseModalOpen || donateOverlay.classList.contains('open')) return;
-      if (e.clientX <= EDGE_SWIPE_ZONE || e.clientX >= window.innerWidth - EDGE_SWIPE_ZONE) {
-        edgeSwipeStart = { x: e.clientX, y: e.clientY };
-      } else {
-        edgeSwipeStart = null;
-      }
-    }, { capture: true, passive: true });
-
-    window.addEventListener('pointerup', (e) => {
-      if (!edgeSwipeStart) return;
-      const start = edgeSwipeStart; edgeSwipeStart = null;
-      if (isCloseModalOpen || donateOverlay.classList.contains('open')) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      const fromLeft = start.x <= EDGE_SWIPE_ZONE && dx > 54;
-      const fromRight = start.x >= window.innerWidth - EDGE_SWIPE_ZONE && dx < -54;
-      if ((fromLeft || fromRight) && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        window.triggerAppQuitModal();
-      }
-    }, { capture: true, passive: true });
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
       if (e.target !== renderer.domElement || isCloseModalOpen || donateOverlay.classList.contains('open')) return;

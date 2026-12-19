@@ -38,18 +38,19 @@ jobs:
           [ -f "icon.png" ] && cp icon.png www/icon.png
           [ -f "icon2.png" ] && cp icon2.png www/icon2.png
 
-      - name: Generate Android App Icons from icon.png
-        run: |
-          mkdir -p assets
-          if [ -f "icon.png" ]; then
-            cp icon.png assets/icon.png
-            npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
-          fi
-
       - name: Add Android platform if missing
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
+          fi
+
+      - name: Generate Android App Icons from icon.png
+        run: |
+          mkdir -p assets
+          if [ -f "icon.png" ]; then
+            python3 -m pip install --quiet pillow
+            python3 -c "from PIL import Image; img = Image.open('icon.png').convert('RGBA'); img = img.resize((1024, 1024), Image.LANCZOS); img.save('assets/icon.png')"
+            npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
           fi
 
       - name: Sync Capacitor Android

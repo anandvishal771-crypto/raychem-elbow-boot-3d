@@ -2,7 +2,6 @@
   "appId": "com.vishalanand.raychemelbowboot",
   "appName": "Raychem Elbow Boot",
   "webDir": "www",
-  "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
   },

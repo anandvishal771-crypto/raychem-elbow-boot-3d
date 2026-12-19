@@ -143,15 +143,8 @@
       padding: 0;
       transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
     }
-    #btnDonateHeart.intro-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #btnDonateHeart.morph-out {
-      opacity: 0;
-      transform: scale(0.35);
-      pointer-events: none;
-    }
+    #btnDonateHeart.intro-hidden { opacity: 0; pointer-events: none; }
+    #btnDonateHeart.morph-out { opacity: 0; transform: scale(0.35); pointer-events: none; }
     #btnDonateHeart svg {
       width: 24px;
       height: 24px;
@@ -160,9 +153,7 @@
       animation: heartbeat72 0.8333s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       transform-origin: center;
     }
-    #btnDonateHeart.morph-out svg {
-      animation: none;
-    }
+    #btnDonateHeart.morph-out svg { animation: none; }
     @keyframes heartbeat72 {
       0%   { transform: scale(1); }
       14%  { transform: scale(1.26); }
@@ -395,25 +386,7 @@
       will-change: transform, opacity;
     }
 
-    #dockIconsGroup .icon-btn.drag-locked {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
-
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(1)  { transition-delay: 0.015s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(2)  { transition-delay: 0.030s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(3)  { transition-delay: 0.045s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(4)  { transition-delay: 0.060s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(5)  { transition-delay: 0.075s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(6)  { transition-delay: 0.090s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(7)  { transition-delay: 0.105s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(8)  { transition-delay: 0.120s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(9)  { transition-delay: 0.135s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(10) { transition-delay: 0.150s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(11) { transition-delay: 0.165s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(12) { transition-delay: 0.180s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(13) { transition-delay: 0.195s; }
-    #dockIconsGroup:not(.collapsed) .icon-btn:nth-child(14) { transition-delay: 0.210s; }
+    #dockIconsGroup .icon-btn.drag-locked { opacity: 0.38; cursor: not-allowed; }
 
     #dockIconsGroup.collapsed {
       max-height: 0;
@@ -427,20 +400,6 @@
       opacity: 0;
       transform: translateY(34px) scale(0.86);
     }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(14) { transition-delay: 0.015s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(13) { transition-delay: 0.030s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(12) { transition-delay: 0.045s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(11) { transition-delay: 0.060s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(10) { transition-delay: 0.075s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(9)  { transition-delay: 0.090s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(8)  { transition-delay: 0.105s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(7)  { transition-delay: 0.120s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(6)  { transition-delay: 0.135s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(5)  { transition-delay: 0.150s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(4)  { transition-delay: 0.165s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(3)  { transition-delay: 0.180s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(2)  { transition-delay: 0.195s; }
-    #dockIconsGroup.collapsed .icon-btn:nth-child(1)  { transition-delay: 0.210s; }
 
     .triangle-toggle-btn {
       width: 36px;
@@ -480,9 +439,7 @@
       touch-action: manipulation;
       box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
     }
-    #btnZoomIn, #btnZoomOut {
-      touch-action: none;
-    }
+    #btnZoomIn, #btnZoomOut { touch-action: none; }
     .icon-btn:active { transform: scale(0.94); }
     .icon-btn.active {
       background: #ffffff;
@@ -569,14 +526,8 @@
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .close-choice-btn:active { transform: scale(0.92); }
-    .close-choice-btn.yes {
-      background: rgba(220, 38, 38, 0.78);
-      color: #ffffff;
-    }
-    .close-choice-btn.no {
-      background: rgba(241, 245, 249, 0.78);
-      color: #111111;
-    }
+    .close-choice-btn.yes { background: rgba(220, 38, 38, 0.78); color: #ffffff; }
+    .close-choice-btn.no { background: rgba(241, 245, 249, 0.78); color: #111111; }
     .close-choice-btn svg { width: 22px; height: 22px; }
 
     #closed-state-banner {
@@ -641,16 +592,9 @@
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-
       <div class="donate-qr-box">
-        <img
-          id="donateQrImage"
-          class="donate-qr-img"
-          src="icon2.png"
-          alt="UPI QR Code"
-        />
+        <img id="donateQrImage" class="donate-qr-img" src="icon2.png" alt="UPI QR Code" />
       </div>
-
       <div id="donateSupportText" class="donate-support-text">Donate to support this app</div>
     </div>
   </div>
@@ -799,9 +743,7 @@
 
     function zoomPercentToDistance(pct) {
       const clamped = THREE.MathUtils.clamp(pct, -MAX_ZOOM_PCT, MAX_ZOOM_PCT);
-      if (clamped >= 0) {
-        return DEFAULT_DIST / (1 + clamped / 100);
-      }
+      if (clamped >= 0) return DEFAULT_DIST / (1 + clamped / 100);
       return DEFAULT_DIST * (1 - clamped / 100);
     }
 
@@ -936,10 +878,7 @@
 
     function createInternalThreadedBore(xStart, depth, minorR, majorR, turns, matSleeve, matThread) {
       const grp = new THREE.Group();
-      const boreWall = new THREE.Mesh(
-        new THREE.CylinderGeometry(minorR, minorR, depth, 28, 1, true),
-        matSleeve
-      );
+      const boreWall = new THREE.Mesh(new THREE.CylinderGeometry(minorR, minorR, depth, 28, 1, true), matSleeve);
       boreWall.rotation.z = Math.PI / 2;
       boreWall.position.x = xStart + depth / 2;
       grp.add(boreWall);
@@ -949,20 +888,15 @@
       for (let i = 0; i <= steps; i++) {
         const t = i / steps;
         const angle = t * turns * Math.PI * 2;
-        const x = xStart + t * depth;
-        const y = Math.cos(angle) * majorR;
-        const z = Math.sin(angle) * majorR;
-        pts.push(new THREE.Vector3(x, y, z));
+        pts.push(new THREE.Vector3(xStart + t * depth, Math.cos(angle) * majorR, Math.sin(angle) * majorR));
       }
       const curve = new THREE.CatmullRomCurve3(pts);
-      const crestGeo = new THREE.TubeGeometry(curve, steps, 0.019, 6, false);
-      grp.add(new THREE.Mesh(crestGeo, matThread));
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, steps, 0.019, 6, false), matThread));
 
       const backCap = new THREE.Mesh(new THREE.CircleGeometry(majorR, 20), matSleeve);
       backCap.rotation.y = Math.PI / 2;
       backCap.position.x = xStart;
       grp.add(backCap);
-
       return grp;
     }
 
@@ -979,8 +913,7 @@
         const curr = pts[i];
         const next = pts[(i + 1) % lobes];
         const midAng = ((i + 0.5) / lobes) * Math.PI * 2;
-        const ctrl = new THREE.Vector2(Math.cos(midAng) * rWeb, Math.sin(midAng) * rWeb);
-        shape.quadraticCurveTo(ctrl.x, ctrl.y, next.x, next.y);
+        shape.quadraticCurveTo(Math.cos(midAng) * rWeb, Math.sin(midAng) * rWeb, next.x, next.y);
       }
       shape.closePath();
 
@@ -995,14 +928,7 @@
         shape.holes.push(boltHole);
       }
 
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth,
-        bevelEnabled: true,
-        bevelThickness: 0.04,
-        bevelSize: 0.03,
-        bevelSegments: 2,
-        curveSegments: 20
-      });
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 2, curveSegments: 20 });
       geo.translate(0, 0, -depth / 2);
       geo.rotateY(Math.PI / 2);
       return new THREE.Mesh(geo, mat);
@@ -1012,22 +938,14 @@
       const shape = new THREE.Shape();
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2;
-        const x = Math.cos(a) * outerR;
-        const y = Math.sin(a) * outerR;
-        if (i === 0) shape.moveTo(x, y);
-        else shape.lineTo(x, y);
+        if (i === 0) shape.moveTo(Math.cos(a) * outerR, Math.sin(a) * outerR);
+        else shape.lineTo(Math.cos(a) * outerR, Math.sin(a) * outerR);
       }
       shape.closePath();
       const hole = new THREE.Path();
       hole.absarc(0, 0, innerR, 0, Math.PI * 2, true);
       shape.holes.push(hole);
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth: thickness,
-        bevelEnabled: true,
-        bevelThickness: 0.015,
-        bevelSize: 0.012,
-        bevelSegments: 2
-      });
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2 });
       geo.translate(0, 0, -thickness / 2);
       geo.rotateY(Math.PI / 2);
       return new THREE.Mesh(geo, mat);
@@ -1040,14 +958,7 @@
       shape.absarc(0, 0, outerR, startAngle, endAngle, false);
       shape.absarc(0, 0, innerR, endAngle, startAngle, true);
       shape.closePath();
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth: thickness,
-        bevelEnabled: true,
-        bevelThickness: 0.006,
-        bevelSize: 0.006,
-        bevelSegments: 2,
-        curveSegments: 28
-      });
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2, curveSegments: 28 });
       geo.translate(0, 0, -thickness / 2);
       geo.rotateY(Math.PI / 2);
       return new THREE.Mesh(geo, mat);
@@ -1065,14 +976,9 @@
       for (let i = 0; i <= steps; i++) {
         const t = i / steps;
         const angle = t * turns * Math.PI * 2;
-        const x = xStart + t * length;
-        const y = Math.cos(angle) * threadR;
-        const z = Math.sin(angle) * threadR;
-        pts.push(new THREE.Vector3(x, y, z));
+        pts.push(new THREE.Vector3(xStart + t * length, Math.cos(angle) * threadR, Math.sin(angle) * threadR));
       }
-      const curve = new THREE.CatmullRomCurve3(pts);
-      const threadGeo = new THREE.TubeGeometry(curve, steps, 0.017, 5, false);
-      grp.add(new THREE.Mesh(threadGeo, matThread));
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), steps, 0.017, 5, false), matThread));
       return grp;
     }
 
@@ -1087,14 +993,9 @@
       for (let i = 0; i <= segs; i++) {
         const t = i / segs;
         const angle = t * pitchCount * Math.PI * 2;
-        const x = (t - 0.5) * length;
-        const y = Math.cos(angle) * majorR;
-        const z = Math.sin(angle) * majorR;
-        pts.push(new THREE.Vector3(x, y, z));
+        pts.push(new THREE.Vector3((t - 0.5) * length, Math.cos(angle) * majorR, Math.sin(angle) * majorR));
       }
-      const curve = new THREE.CatmullRomCurve3(pts);
-      const vThreadGeo = new THREE.TubeGeometry(curve, segs, 0.017, 4, false);
-      grp.add(new THREE.Mesh(vThreadGeo, matCrest));
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segs, 0.017, 4, false), matCrest));
       return grp;
     }
 
@@ -1145,29 +1046,20 @@
     });
 
     const greenCollar = createHollowTube(0.85, 1.48, 0.65, 0.65, 0.22, matGreenCollar, 40);
-    greenCollar.rotation.z = Math.PI / 2;
-    greenCollar.position.set(2.54, 1.0, 0);
-    gBushing.add(greenCollar);
+    greenCollar.rotation.z = Math.PI / 2; greenCollar.position.set(2.54, 1.0, 0); gBushing.add(greenCollar);
 
     const insShiftX = -0.04;
     const redBushingFullCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.61, 0.76, 1.86, 32, 1, false), matRedInsulator);
-    redBushingFullCyl.rotation.z = Math.PI / 2;
-    redBushingFullCyl.position.set(1.03 + insShiftX, 1.0, 0.0);
-    gBushing.add(redBushingFullCyl);
+    redBushingFullCyl.rotation.z = Math.PI / 2; redBushingFullCyl.position.set(1.03 + insShiftX, 1.0, 0.0); gBushing.add(redBushingFullCyl);
 
     const redInsulatorShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.97, 0.97, 0.30, 40), matRedInsulator);
-    redInsulatorShoulder.rotation.z = Math.PI / 2;
-    redInsulatorShoulder.position.set(2.04, 1.0, 0);
-    gBushing.add(redInsulatorShoulder);
+    redInsulatorShoulder.rotation.z = Math.PI / 2; redInsulatorShoulder.position.set(2.04, 1.0, 0); gBushing.add(redInsulatorShoulder);
 
     const redInsulatorRearCircle = new THREE.Mesh(new THREE.CylinderGeometry(1.00, 1.00, 0.28, 40), matRedInsulator);
-    redInsulatorRearCircle.rotation.z = Math.PI / 2;
-    redInsulatorRearCircle.position.set(2.31, 1.0, 0);
-    gBushing.add(redInsulatorRearCircle);
+    redInsulatorRearCircle.rotation.z = Math.PI / 2; redInsulatorRearCircle.position.set(2.31, 1.0, 0); gBushing.add(redInsulatorRearCircle);
 
     const crownRing = createHexCrownRing(1.06, 1.32, 1.48, 0.17, matCastClamp);
-    crownRing.position.set(2.16, 1.0, 0);
-    gBushing.add(crownRing);
+    crownRing.position.set(2.16, 1.0, 0); gBushing.add(crownRing);
 
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2 + Math.PI / 6;
@@ -1175,34 +1067,23 @@
       const bz = Math.sin(ang) * 1.48;
 
       const fBolt = createSSVThreadBolt(0.92, 0.088, 0.106, 12, matSteel, matDarkSteel);
-      fBolt.position.set(2.36, by, bz);
-      gBushing.add(fBolt);
+      fBolt.position.set(2.36, by, bz); gBushing.add(fBolt);
 
       const washer = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.055, 18), matSteel);
-      washer.rotation.z = Math.PI / 2;
-      washer.position.set(2.29, by, bz);
-      gBushing.add(washer);
+      washer.rotation.z = Math.PI / 2; washer.position.set(2.29, by, bz); gBushing.add(washer);
 
       const hexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.19, 6), matSteel);
-      hexNut.rotation.z = Math.PI / 2;
-      hexNut.position.set(2.41, by, bz);
-      gBushing.add(hexNut);
+      hexNut.rotation.z = Math.PI / 2; hexNut.position.set(2.41, by, bz); gBushing.add(hexNut);
     }
 
     const eqPipe = createHollowTube(0.56, 0.56, 0.44, 0.44, 1.35, matSteel, 28);
-    eqPipe.rotation.z = Math.PI / 2;
-    eqPipe.position.set(3.25, 1.0, 0);
-    gBushing.add(eqPipe);
+    eqPipe.rotation.z = Math.PI / 2; eqPipe.position.set(3.25, 1.0, 0); gBushing.add(eqPipe);
 
     const eqBoreFrontPlug = new THREE.Mesh(new THREE.CylinderGeometry(0.455, 0.455, 0.14, 28), matDarkSteel);
-    eqBoreFrontPlug.rotation.z = Math.PI / 2;
-    eqBoreFrontPlug.position.set(3.84, 1.0, 0);
-    gBushing.add(eqBoreFrontPlug);
+    eqBoreFrontPlug.rotation.z = Math.PI / 2; eqBoreFrontPlug.position.set(3.84, 1.0, 0); gBushing.add(eqBoreFrontPlug);
 
     const eqPipeFrontLip = createHollowTube(0.575, 0.56, 0.435, 0.44, 0.09, matSteel, 28);
-    eqPipeFrontLip.rotation.z = Math.PI / 2;
-    eqPipeFrontLip.position.set(3.89, 1.0, 0);
-    gBushing.add(eqPipeFrontLip);
+    eqPipeFrontLip.rotation.z = Math.PI / 2; eqPipeFrontLip.position.set(3.89, 1.0, 0); gBushing.add(eqPipeFrontLip);
 
     const redBushingSolidFrontDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.61, 0.61, 0.08, 32), matRedInsulator);
     redBushingSolidFrontDisc.rotation.z = Math.PI / 2; redBushingSolidFrontDisc.position.set(0.10 + insShiftX, 1.0, 0.0); gBushing.add(redBushingSolidFrontDisc);
@@ -1233,16 +1114,11 @@
     hookLoop.position.set(0.52, -0.02, 0.05); gBootOuter.add(hookLoop);
 
     const greyUpperStem = createHollowTube(0.51, 0.51, 0.462, 0.462, 2.36, matGreySleeve, 32);
-    greyUpperStem.position.set(-0.2, -0.96, 0.04);
-    gGreySleeve.add(greyUpperStem);
-
+    greyUpperStem.position.set(-0.2, -0.96, 0.04); gGreySleeve.add(greyUpperStem);
     const greyCollarRidge = createHollowTube(0.565, 0.565, 0.462, 0.462, 0.14, matGreySleeve, 32);
-    greyCollarRidge.position.set(-0.2, -2.20, 0.04);
-    gGreySleeve.add(greyCollarRidge);
-
+    greyCollarRidge.position.set(-0.2, -2.20, 0.04); gGreySleeve.add(greyCollarRidge);
     const greyLowerStem = createHollowTube(0.51, 0.51, 0.462, 0.462, 0.40, matGreySleeve, 32);
-    greyLowerStem.position.set(-0.2, -2.46, 0.04);
-    gGreySleeve.add(greyLowerStem);
+    greyLowerStem.position.set(-0.2, -2.46, 0.04); gGreySleeve.add(greyLowerStem);
 
     const redPlugOuter = createHollowTube(0.66, 0.61, 0.54, 0.49, 1.40, matRedInsulator, 32);
     redPlugOuter.rotation.z = Math.PI / 2; redPlugOuter.position.set(-1.32, 1.0, 0.0); gRedPlug.add(redPlugOuter);
@@ -1264,40 +1140,22 @@
     rearBrassM16Threads.position.set(0, 1.0, 0.0); gRedPlug.add(rearBrassM16Threads);
 
     const smoothCenterShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, 0.56, 20), matSteel);
-    smoothCenterShaft.rotation.z = Math.PI / 2;
-    smoothCenterShaft.position.set(-0.22, 1.0, 0.06);
-    gBolt.add(smoothCenterShaft);
-
+    smoothCenterShaft.rotation.z = Math.PI / 2; smoothCenterShaft.position.set(-0.22, 1.0, 0.06); gBolt.add(smoothCenterShaft);
     const leftThreads = createDetailedThreadedSection(-1.12, 0.62, 0.098, 0.116, 11, matSteel, matDarkSteel);
-    leftThreads.position.set(0, 1.0, 0.06);
-    gBolt.add(leftThreads);
-
+    leftThreads.position.set(0, 1.0, 0.06); gBolt.add(leftThreads);
     const rightThreads = createDetailedThreadedSection(0.06, 0.62, 0.098, 0.116, 11, matSteel, matDarkSteel);
-    rightThreads.position.set(0, 1.0, 0.06);
-    gBolt.add(rightThreads);
-
+    rightThreads.position.set(0, 1.0, 0.06); gBolt.add(rightThreads);
     const leftTip = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.098, 0.055, 18), matSteel);
-    leftTip.rotation.z = Math.PI / 2;
-    leftTip.position.set(-1.145, 1.0, 0.06);
-    gBolt.add(leftTip);
-
+    leftTip.rotation.z = Math.PI / 2; leftTip.position.set(-1.145, 1.0, 0.06); gBolt.add(leftTip);
     const rightTip = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.072, 0.055, 18), matSteel);
-    rightTip.rotation.z = Math.PI / 2;
-    rightTip.position.set(0.705, 1.0, 0.06);
-    gBolt.add(rightTip);
+    rightTip.rotation.z = Math.PI / 2; rightTip.position.set(0.705, 1.0, 0.06); gBolt.add(rightTip);
 
     const m16PlainWasher = createHollowTube(0.265, 0.265, 0.122, 0.122, 0.036, matSteel, 32);
-    m16PlainWasher.rotation.z = Math.PI / 2;
-    m16PlainWasher.position.set(-0.575, 1.0, 0.06);
-    gM16PlainWasher.add(m16PlainWasher);
-
+    m16PlainWasher.rotation.z = Math.PI / 2; m16PlainWasher.position.set(-0.575, 1.0, 0.06); gM16PlainWasher.add(m16PlainWasher);
     const m16SpringWasher = createSpringWasher(0.220, 0.120, 0.046, matSteel);
-    m16SpringWasher.position.set(-0.525, 1.0, 0.06);
-    gM16SpringWasher.add(m16SpringWasher);
-
+    m16SpringWasher.position.set(-0.525, 1.0, 0.06); gM16SpringWasher.add(m16SpringWasher);
     const m16Nut = createHexNut(0.255, 0.112, 0.15, matSteel);
-    m16Nut.position.set(-0.415, 1.0, 0.06);
-    gM16Nut.add(m16Nut);
+    m16Nut.position.set(-0.415, 1.0, 0.06); gM16Nut.add(m16Nut);
 
     const coverCupFull = new THREE.Group();
     const cupDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.87, 0.87, 0.22, 32), matOuterRubber);
@@ -1309,18 +1167,13 @@
     pullTab.position.set(-2.15, 1.93, 0.0); gBlackCover.add(pullTab);
 
     const lugBarrel = createHollowTube(0.215, 0.215, 0.19, 0.19, 0.72, matAluminum, 28);
-    lugBarrel.position.set(-0.2, 0.28, 0.05);
-    gLug.add(lugBarrel);
-
+    lugBarrel.position.set(-0.2, 0.28, 0.05); gLug.add(lugBarrel);
     for (let i = 0; i < 2; i++) {
       const crimpGroove = createHollowTube(0.204, 0.204, 0.188, 0.188, 0.038, matCastClamp, 28);
-      crimpGroove.position.set(-0.2, 0.36 + i * 0.16, 0.05);
-      gLug.add(crimpGroove);
+      crimpGroove.position.set(-0.2, 0.36 + i * 0.16, 0.05); gLug.add(crimpGroove);
     }
-
     const crimpCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.215, 0.14, 24), matAluminum);
-    crimpCollar.position.set(-0.2, 0.62, 0.05);
-    gLug.add(crimpCollar);
+    crimpCollar.position.set(-0.2, 0.62, 0.05); gLug.add(crimpCollar);
 
     const palmShape = new THREE.Shape(); const hw = 0.23;
     palmShape.moveTo(-hw, 0.0); palmShape.lineTo(hw, 0.0); palmShape.lineTo(hw, 0.34);
@@ -1329,111 +1182,66 @@
     const palmGeo = new THREE.ExtrudeGeometry(palmShape, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2 });
     palmGeo.translate(0, 0, -0.12); palmGeo.rotateY(Math.PI / 2);
     const lugPalm = new THREE.Mesh(palmGeo, matCopper);
-    lugPalm.position.set(-0.2, 0.64, 0.06);
-    gLug.add(lugPalm);
+    lugPalm.position.set(-0.2, 0.64, 0.06); gLug.add(lugPalm);
 
     function createCrimpedAluminumLugOverCopper() {
       const grp = new THREE.Group();
-
       const sleeve = createHollowTube(0.255, 0.255, 0.188, 0.188, 0.72, matAluminum, 32);
-      sleeve.position.set(0, -0.36, 0);
-      grp.add(sleeve);
-
+      sleeve.position.set(0, -0.36, 0); grp.add(sleeve);
       for (let i = 0; i < 3; i++) {
         const ind = createHollowTube(0.232, 0.232, 0.188, 0.188, 0.075, matCastClamp, 32);
-        ind.position.set(0, -0.18 - i * 0.18, 0);
-        grp.add(ind);
+        ind.position.set(0, -0.18 - i * 0.18, 0); grp.add(ind);
       }
-
       const taper = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.205, 0.16, 24), matAluminum);
-      taper.position.set(0, -0.78, 0);
-      grp.add(taper);
+      taper.position.set(0, -0.78, 0); grp.add(taper);
 
-      const palmW = 0.225;
-      const straightDrop = 0.26;
+      const palmW = 0.225; const straightDrop = 0.26;
       const eyeShape = new THREE.Shape();
-      eyeShape.moveTo(-palmW, 0.0);
-      eyeShape.lineTo(palmW, 0.0);
-      eyeShape.lineTo(palmW, -straightDrop);
-      eyeShape.absarc(0, -straightDrop, palmW, 0, Math.PI, true);
-      eyeShape.lineTo(-palmW, 0.0);
-
-      const hole = new THREE.Path();
-      hole.absarc(0, -straightDrop, 0.095, 0, Math.PI * 2, true);
-      eyeShape.holes.push(hole);
-
-      const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, {
-        depth: 0.14,
-        bevelEnabled: true,
-        bevelThickness: 0.015,
-        bevelSize: 0.012,
-        bevelSegments: 2,
-        curveSegments: 24
-      });
+      eyeShape.moveTo(-palmW, 0.0); eyeShape.lineTo(palmW, 0.0); eyeShape.lineTo(palmW, -straightDrop);
+      eyeShape.absarc(0, -straightDrop, palmW, 0, Math.PI, true); eyeShape.lineTo(-palmW, 0.0);
+      const hole = new THREE.Path(); hole.absarc(0, -straightDrop, 0.095, 0, Math.PI * 2, true); eyeShape.holes.push(hole);
+      const eyeGeo = new THREE.ExtrudeGeometry(eyeShape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2, curveSegments: 24 });
       eyeGeo.translate(0, 0, -0.07);
       const eyeMesh = new THREE.Mesh(eyeGeo, matCopper);
-      eyeMesh.position.set(0, -0.82, 0);
-      grp.add(eyeMesh);
-
+      eyeMesh.position.set(0, -0.82, 0); grp.add(eyeMesh);
       return grp;
     }
 
     const conductor = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 11.3, 18), matCopper);
-    conductor.position.set(-0.2, -5.4, 0.05);
-    gConductor.add(conductor);
-
+    conductor.position.set(-0.2, -5.4, 0.05); gConductor.add(conductor);
     const copperTipLug = createCrimpedAluminumLugOverCopper();
-    copperTipLug.position.set(-0.2, -10.72, 0.05);
-    gConductor.add(copperTipLug);
+    copperTipLug.position.set(-0.2, -10.72, 0.05); gConductor.add(copperTipLug);
 
     const xlpe = createHollowTube(0.265, 0.265, 0.195, 0.195, 9.92, matWhiteGreen, 32);
-    xlpe.position.set(-0.2, -4.79, 0.05);
-    gXLPE.add(xlpe);
-
+    xlpe.position.set(-0.2, -4.79, 0.05); gXLPE.add(xlpe);
     const yellowBand = createHollowTube(0.295, 0.295, 0.24, 0.24, 0.18, matYellowBand, 32);
-    yellowBand.position.set(-0.2, -9.65, 0.05);
-    gXLPE.add(yellowBand);
+    yellowBand.position.set(-0.2, -9.65, 0.05); gXLPE.add(yellowBand);
 
     const redSleeveUpper = createHollowTube(0.458, 0.458, 0.418, 0.418, 3.32, matRedJacket, 32);
-    redSleeveUpper.position.set(-0.2, -1.485, 0.04);
-    gRedSleeve.add(redSleeveUpper);
-
+    redSleeveUpper.position.set(-0.2, -1.485, 0.04); gRedSleeve.add(redSleeveUpper);
     const redSleeveTaper = createHollowTube(0.458, 0.438, 0.418, 0.398, 0.24, matRedJacket, 32);
-    redSleeveTaper.position.set(-0.2, -3.26, 0.04);
-    gRedSleeve.add(redSleeveTaper);
-
+    redSleeveTaper.position.set(-0.2, -3.26, 0.04); gRedSleeve.add(redSleeveTaper);
     const aluminumScreenBand = createHollowTube(0.44, 0.44, 0.41, 0.41, 0.14, matAluminum, 32);
-    aluminumScreenBand.position.set(-0.2, -0.64, 0.04);
-    gRedSleeve.add(aluminumScreenBand);
+    aluminumScreenBand.position.set(-0.2, -0.64, 0.04); gRedSleeve.add(aluminumScreenBand);
 
     const semiCon = createHollowTube(0.418, 0.418, 0.265, 0.265, 4.15, matBlackSleeve, 32);
-    semiCon.position.set(-0.2, -1.90, 0.04);
-    gRedJacket.add(semiCon);
-
+    semiCon.position.set(-0.2, -1.90, 0.04); gRedJacket.add(semiCon);
     const blackCableSheath = createHollowTube(0.438, 0.438, 0.265, 0.265, 5.3, matBlackSleeve, 32);
-    blackCableSheath.position.set(-0.2, -6.0, 0.04);
-    gRedJacket.add(blackCableSheath);
-
+    blackCableSheath.position.set(-0.2, -6.0, 0.04); gRedJacket.add(blackCableSheath);
     const masticJunctionCollar = createHollowTube(0.462, 0.458, 0.265, 0.265, 0.16, matMasticTape, 32);
-    masticJunctionCollar.position.set(-0.2, -3.38, 0.04);
-    gRedJacket.add(masticJunctionCollar);
+    masticJunctionCollar.position.set(-0.2, -3.38, 0.04); gRedJacket.add(masticJunctionCollar);
 
     function createM10AluminumLugGroup() {
       const grp = new THREE.Group();
       const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.082, 0.20, 16), matAluminum);
-      barrel.position.set(0, 0.10, 0);
-      grp.add(barrel);
-
+      barrel.position.set(0, 0.10, 0); grp.add(barrel);
       const ringShape = new THREE.Shape();
       ringShape.absarc(0, 0.28, 0.11, 0, Math.PI * 2, false);
-      const m10Hole = new THREE.Path();
-      m10Hole.absarc(0, 0.28, 0.048, 0, Math.PI * 2, true);
+      const m10Hole = new THREE.Path(); m10Hole.absarc(0, 0.28, 0.048, 0, Math.PI * 2, true);
       ringShape.holes.push(m10Hole);
       const ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.004, bevelSegments: 2, curveSegments: 20 });
-      ringGeo.translate(0, 0, -0.0225);
-      ringGeo.rotateY(Math.PI / 2);
-      const ringLug = new THREE.Mesh(ringGeo, matAluminum);
-      grp.add(ringLug);
+      ringGeo.translate(0, 0, -0.0225); ringGeo.rotateY(Math.PI / 2);
+      grp.add(new THREE.Mesh(ringGeo, matAluminum));
       return grp;
     }
 
@@ -1446,9 +1254,7 @@
     ], false, 'centripetal');
     const meshPoints = earthCurve.getPoints(48);
     const meshWidth = 0.165;
-    const meshPositions = [];
-    const meshUvs = [];
-    const meshIndices = [];
+    const meshPositions = [], meshUvs = [], meshIndices = [];
     for (let i = 0; i < meshPoints.length; i++) {
       const p = meshPoints[i];
       const tangent = earthCurve.getTangent(i / (meshPoints.length - 1)).normalize();
@@ -1469,13 +1275,10 @@
     meshGeo.setAttribute('uv', new THREE.Float32BufferAttribute(meshUvs, 2));
     meshGeo.setIndex(meshIndices);
     meshGeo.computeVertexNormals();
-    const flatEarthMesh = new THREE.Mesh(meshGeo, matAluminumMesh);
-    gRedJacket.add(flatEarthMesh);
+    gRedJacket.add(new THREE.Mesh(meshGeo, matAluminumMesh));
 
     const endLug = createM10AluminumLugGroup();
-    endLug.position.set(0.09, -8.55, 0.460);
-    endLug.rotation.z = Math.PI - 0.06;
-    gRedJacket.add(endLug);
+    endLug.position.set(0.09, -8.55, 0.460); endLug.rotation.z = Math.PI - 0.06; gRedJacket.add(endLug);
 
     const allMeshMaterials = [];
     partGroups.forEach(group => {
@@ -1531,25 +1334,12 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1400);
     }
 
-    let isLinearDrag = true;
-    let fixPanMode = false;
-    let partsLocked = false;
-    let isolateMode = false;
-    let isolatedPart = null;
-    let transparencyMode = false;
-    let bootCrossSection = false;
-    let progress = 1, target = null, isExplodedState = false;
-    let wireframeOn = false, labelsOn = false;
+    let isLinearDrag = true, fixPanMode = false, partsLocked = false;
+    let isolateMode = false, isolatedPart = null, transparencyMode = false, bootCrossSection = false;
+    let progress = 1, target = null, isExplodedState = false, wireframeOn = false, labelsOn = false;
 
-    let camAnim = null;
-    let isZoomedIn = false;
-    let zoomLevel = 0;
-    let targetZoomLevel = 0;
-    let lastZoomDir = 0;
-    let holdStartTimer = null;
-    let holdTriggered = false;
-    let holdZoomDir = 0;
-    let isProgrammaticZoom = false;
+    let camAnim = null, isZoomedIn = false, zoomLevel = 0, targetZoomLevel = 0, lastZoomDir = 0;
+    let holdStartTimer = null, holdTriggered = false, holdZoomDir = 0, isProgrammaticZoom = false;
     let lastSyncedDist = DEFAULT_DIST;
 
     const ZOOM_PLUS_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>`;
@@ -1561,9 +1351,7 @@
     function getModelCenter() {
       if (centerCacheAge <= 0) {
         modelBoundsBox.setFromObject(root);
-        if (!modelBoundsBox.isEmpty()) {
-          modelBoundsBox.getCenter(cachedCenter);
-        }
+        if (!modelBoundsBox.isEmpty()) modelBoundsBox.getCenter(cachedCenter);
         centerCacheAge = 18;
       }
       return cachedCenter.clone();
@@ -1590,10 +1378,7 @@
       if (absVal === 0 || activeSide === 0) {
         btnZoomIn.innerHTML = ZOOM_PLUS_SVG;
         btnZoomOut.innerHTML = ZOOM_MINUS_SVG;
-        return;
-      }
-
-      if (activeSide > 0) {
+      } else if (activeSide > 0) {
         btnZoomIn.innerHTML = `<span class="zoom-value-label">${absVal}%</span>`;
         btnZoomOut.innerHTML = ZOOM_MINUS_SVG;
       } else {
@@ -1614,9 +1399,7 @@
         isProgrammaticZoom = false;
       }
       const deltaDist = clampedDist - lastSyncedDist;
-      if (Math.abs(deltaDist) > 0.002) {
-        lastZoomDir = deltaDist < 0 ? 1 : -1;
-      }
+      if (Math.abs(deltaDist) > 0.002) lastZoomDir = deltaDist < 0 ? 1 : -1;
       lastSyncedDist = clampedDist;
       zoomLevel = distanceToZoomPercent(clampedDist);
       targetZoomLevel = zoomLevel;
@@ -1638,45 +1421,31 @@
     function computeFitDistanceForView(box, dir, worldUp) {
       const center = box.getCenter(new THREE.Vector3());
       const corners = [
-        new THREE.Vector3(box.min.x, box.min.y, box.min.z),
-        new THREE.Vector3(box.min.x, box.min.y, box.max.z),
-        new THREE.Vector3(box.min.x, box.max.y, box.min.z),
-        new THREE.Vector3(box.min.x, box.max.y, box.max.z),
-        new THREE.Vector3(box.max.x, box.min.y, box.min.z),
-        new THREE.Vector3(box.max.x, box.min.y, box.max.z),
-        new THREE.Vector3(box.max.x, box.max.y, box.min.z),
-        new THREE.Vector3(box.max.x, box.max.y, box.max.z)
+        new THREE.Vector3(box.min.x, box.min.y, box.min.z), new THREE.Vector3(box.min.x, box.min.y, box.max.z),
+        new THREE.Vector3(box.min.x, box.max.y, box.min.z), new THREE.Vector3(box.min.x, box.max.y, box.max.z),
+        new THREE.Vector3(box.max.x, box.min.y, box.min.z), new THREE.Vector3(box.max.x, box.min.y, box.max.z),
+        new THREE.Vector3(box.max.x, box.max.y, box.min.z), new THREE.Vector3(box.max.x, box.max.y, box.max.z)
       ];
-
       const viewDir = dir.clone().normalize();
       const right = new THREE.Vector3().crossVectors(worldUp, viewDir);
       if (right.lengthSq() < 1e-5) right.set(1, 0, 0);
       right.normalize();
       const up = new THREE.Vector3().crossVectors(viewDir, right).normalize();
 
-      let maxHalfW = 0;
-      let maxHalfH = 0;
-      let maxDepth = 0;
+      let maxHalfW = 0, maxHalfH = 0, maxDepth = 0;
       const tmp = new THREE.Vector3();
-
       for (const c of corners) {
         tmp.subVectors(c, center);
         maxHalfW = Math.max(maxHalfW, Math.abs(tmp.dot(right)));
         maxHalfH = Math.max(maxHalfH, Math.abs(tmp.dot(up)));
         maxDepth = Math.max(maxDepth, Math.abs(tmp.dot(viewDir)));
       }
-
       const vFov = THREE.MathUtils.degToRad(camera.fov);
       const tanHalfV = Math.tan(vFov * 0.5);
       const tanHalfH = tanHalfV * Math.max(0.45, camera.aspect);
-
       const safeWidthMargin = window.innerWidth < 640 ? 1.34 : 1.24;
       const safeHeightMargin = window.innerWidth < 640 ? 1.32 : 1.22;
-
-      const distV = (maxHalfH * safeHeightMargin) / tanHalfV;
-      const distH = (maxHalfW * safeWidthMargin) / tanHalfH;
-      const dist = Math.max(distV, distH) + maxDepth * 0.5;
-
+      const dist = Math.max((maxHalfH * safeHeightMargin) / tanHalfV, (maxHalfW * safeWidthMargin) / tanHalfH) + maxDepth * 0.5;
       return THREE.MathUtils.clamp(dist, MIN_ZOOM_DIST, MAX_ZOOM_DIST);
     }
 
@@ -1685,43 +1454,23 @@
       const box = new THREE.Box3();
       root.traverse(obj => {
         if (obj.isMesh && obj.visible) {
-          let vis = true;
-          let p = obj;
-          while (p) {
-            if (!p.visible) { vis = false; break; }
-            p = p.parent;
-          }
+          let vis = true, p = obj;
+          while (p) { if (!p.visible) { vis = false; break; } p = p.parent; }
           if (vis) box.expandByObject(obj);
         }
       });
-
       const center = box.isEmpty() ? DEFAULT_TARGET.clone() : box.getCenter(new THREE.Vector3());
-
       let dir, label;
-      if (axis === 'X') {
-        dir = new THREE.Vector3(1, 0, 0);
-        label = 'Front View (X)';
-      } else if (axis === 'Y') {
-        dir = new THREE.Vector3(0, 1, 0.001).normalize();
-        label = 'Top View (Y)';
-      } else {
-        dir = new THREE.Vector3(0, 0, 1);
-        label = 'Side View (Z)';
-      }
+      if (axis === 'X') { dir = new THREE.Vector3(1, 0, 0); label = 'Front View (X)'; }
+      else if (axis === 'Y') { dir = new THREE.Vector3(0, 1, 0.001).normalize(); label = 'Top View (Y)'; }
+      else { dir = new THREE.Vector3(0, 0, 1); label = 'Side View (Z)'; }
 
-      const dist = box.isEmpty()
-        ? DEFAULT_DIST
-        : computeFitDistanceForView(box, dir, camera.up);
-
-      holdZoomDir = 0;
-      clearTimeout(holdStartTimer);
+      const dist = box.isEmpty() ? DEFAULT_DIST : computeFitDistanceForView(box, dir, camera.up);
+      holdZoomDir = 0; clearTimeout(holdStartTimer);
       isProgrammaticZoom = true;
       startCameraTransition(center.clone().addScaledVector(dir, dist), center, 0.42);
-      lastSyncedDist = dist;
-      zoomLevel = distanceToZoomPercent(dist);
-      targetZoomLevel = zoomLevel;
-      isZoomedIn = zoomLevel > 0;
-      renderZoomButtons();
+      lastSyncedDist = dist; zoomLevel = distanceToZoomPercent(dist); targetZoomLevel = zoomLevel;
+      isZoomedIn = zoomLevel > 0; renderZoomButtons();
       isProgrammaticZoom = false;
       showButtonName(label);
     }
@@ -1729,53 +1478,30 @@
     function setCameraToZoomLevel(pct, focusCenter = false, smoothDuration = 0.35) {
       const clamped = THREE.MathUtils.clamp(pct, -MAX_ZOOM_PCT, MAX_ZOOM_PCT);
       const targetDist = THREE.MathUtils.clamp(zoomPercentToDistance(clamped), MIN_ZOOM_DIST, MAX_ZOOM_DIST);
-
       const curPos = camAnim ? camAnim.endPos.clone() : camera.position.clone();
       const curTarget = camAnim ? camAnim.endTarget.clone() : controls.target.clone();
       const dirVec = curPos.sub(curTarget);
       if (dirVec.lengthSq() < 1e-6) dirVec.copy(DEFAULT_CAM_POS).sub(DEFAULT_TARGET);
       dirVec.normalize().multiplyScalar(targetDist);
-
       const nextTarget = focusCenter ? getModelCenter() : curTarget;
-      const nextPos = nextTarget.clone().add(dirVec);
-
       isProgrammaticZoom = true;
-      startCameraTransition(nextPos, nextTarget, smoothDuration);
+      startCameraTransition(nextTarget.clone().add(dirVec), nextTarget, smoothDuration);
       lastSyncedDist = targetDist;
       isProgrammaticZoom = false;
     }
 
     function snapToNearestStep(val) {
-      const steps = [-100, -90, -80, -70, -60, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-      let best = steps[0];
-      let bestDiff = Math.abs(val - best);
-      for (const s of steps) {
-        const d = Math.abs(val - s);
-        if (d < bestDiff) {
-          bestDiff = d;
-          best = s;
-        }
-      }
+      const steps = [-100,-90,-80,-70,-60,-50,-40,-30,-20,-10,0,10,20,30,40,50,60,70,80,90,100];
+      let best = steps[0], bestDiff = Math.abs(val - best);
+      for (const s of steps) { const d = Math.abs(val - s); if (d < bestDiff) { bestDiff = d; best = s; } }
       return best;
-    }
-
-    function computeNextSteppedZoom(curPct, dir) {
-      const cur = snapToNearestStep(THREE.MathUtils.clamp(curPct, -MAX_ZOOM_PCT, MAX_ZOOM_PCT));
-      if (dir > 0) {
-        return Math.min(MAX_ZOOM_PCT, cur + 10);
-      } else {
-        return Math.max(-MAX_ZOOM_PCT, cur - 10);
-      }
     }
 
     function tapButtonZoom(dir) {
       const cur = snapToNearestStep(THREE.MathUtils.clamp(targetZoomLevel, -MAX_ZOOM_PCT, MAX_ZOOM_PCT));
-      const next = computeNextSteppedZoom(cur, dir);
-      targetZoomLevel = next;
-      zoomLevel = next;
-      if (next > 0) lastZoomDir = 1;
-      else if (next < 0) lastZoomDir = -1;
-      else lastZoomDir = 0;
+      const next = dir > 0 ? Math.min(MAX_ZOOM_PCT, cur + 10) : Math.max(-MAX_ZOOM_PCT, cur - 10);
+      targetZoomLevel = next; zoomLevel = next;
+      lastZoomDir = next > 0 ? 1 : (next < 0 ? -1 : 0);
       isZoomedIn = next > 0;
       renderZoomButtons();
       setCameraToZoomLevel(next, dir > 0, 0.32);
@@ -1785,14 +1511,10 @@
     const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const partP = (group, p = progress) => ease(Math.max(0, Math.min(1, (p - group.userData.start) / (group.userData.end - group.userData.start))));
     const lerp = (a, b, t) => a + (b - a) * t;
-
-    function getBaseAxisOffset(group, p = progress) {
-      return lerp(group.userData.explodeSpan, 0, partP(group, p)) * group.userData.explodeDir;
-    }
+    const getBaseAxisOffset = (group, p = progress) => lerp(group.userData.explodeSpan, 0, partP(group, p)) * group.userData.explodeDir;
 
     function clampManualOffset(group, offsetVec, p = progress) {
-      const axis = group.userData.axis;
-      const dir = group.userData.explodeDir;
+      const axis = group.userData.axis, dir = group.userData.explodeDir;
       const base = getBaseAxisOffset(group, p);
       const total = base + offsetVec[axis];
       const clampedTotal = dir > 0 ? Math.max(0, total) : Math.min(0, total);
@@ -1815,8 +1537,7 @@
     }
 
     function isHitClippedBySection(hit) {
-      const mat = hit.object && hit.object.material;
-      const planes = mat && mat.clippingPlanes;
+      const planes = hit.object?.material?.clippingPlanes;
       if (!planes || planes.length === 0) return false;
       return planes.some(plane => plane.distanceToPoint(hit.point) < 0);
     }
@@ -1825,7 +1546,7 @@
       updatePointer(e);
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(root.children, true).filter(hit => {
-        const grp = hit.object && hit.object.userData ? hit.object.userData.partGroup : null;
+        const grp = hit.object?.userData?.partGroup;
         if (!grp || !grp.visible) return false;
         if (grp.userData.isSectioned && isHitClippedBySection(hit)) return false;
         return true;
@@ -1833,24 +1554,15 @@
       if (hits.length === 0) return null;
 
       if (preferInnerInTransparency) {
-        const orderedGroups = [];
-        const hitByGroup = new Map();
+        const orderedGroups = [], hitByGroup = new Map();
         for (const h of hits) {
           const grp = h.object.userData.partGroup;
-          if (!grp) continue;
-          if (!hitByGroup.has(grp)) {
-            hitByGroup.set(grp, h);
-            orderedGroups.push(grp);
-          }
+          if (grp && !hitByGroup.has(grp)) { hitByGroup.set(grp, h); orderedGroups.push(grp); }
         }
         const firstOpaque = orderedGroups.find(g => !g.userData.isTransparent);
-        if (firstOpaque) {
-          return { hit: hitByGroup.get(firstOpaque), group: firstOpaque };
-        }
+        if (firstOpaque) return { hit: hitByGroup.get(firstOpaque), group: firstOpaque };
         const deepestTransparent = orderedGroups[orderedGroups.length - 1];
-        if (deepestTransparent) {
-          return { hit: hitByGroup.get(deepestTransparent), group: deepestTransparent };
-        }
+        if (deepestTransparent) return { hit: hitByGroup.get(deepestTransparent), group: deepestTransparent };
       }
 
       const nonBootInnerHit = hits.find(h => h.object.userData.partGroup !== gBootOuter);
@@ -1859,48 +1571,32 @@
     }
 
     function applyIsolation() {
-      partGroups.forEach(g => {
-        g.visible = !isolateMode || !isolatedPart || g === isolatedPart;
-      });
+      partGroups.forEach(g => { g.visible = !isolateMode || !isolatedPart || g === isolatedPart; });
       const btnIsolate = document.getElementById('btnIsolate');
       btnIsolate.classList.toggle('active', isolateMode);
       btnIsolate.setAttribute('aria-pressed', String(isolateMode));
     }
 
-    function triggerDoubleTapZoom(clientX, clientY) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-
+    function triggerDoubleTapZoom() {
       if (isZoomedIn) {
-        isZoomedIn = false;
-        zoomLevel = 0;
-        targetZoomLevel = 0;
-        lastZoomDir = 0;
+        isZoomedIn = false; zoomLevel = 0; targetZoomLevel = 0; lastZoomDir = 0;
         renderZoomButtons();
         isProgrammaticZoom = true;
         startCameraTransition(DEFAULT_CAM_POS, getModelCenter(), 0.35);
-        lastSyncedDist = DEFAULT_DIST;
-        isProgrammaticZoom = false;
+        lastSyncedDist = DEFAULT_DIST; isProgrammaticZoom = false;
         showButtonName('Zoom 0%');
         return;
       }
-
       const modelCenter = getModelCenter();
       const offset = camera.position.clone().sub(controls.target);
-      const currentDist = offset.length();
-      const zoomDist = Math.max(zoomPercentToDistance(MAX_ZOOM_PCT), Math.min(currentDist * 0.48, 7.2));
+      const zoomDist = Math.max(zoomPercentToDistance(MAX_ZOOM_PCT), Math.min(offset.length() * 0.48, 7.2));
       offset.normalize().multiplyScalar(zoomDist);
-
-      isZoomedIn = true;
-      zoomLevel = Math.min(MAX_ZOOM_PCT, distanceToZoomPercent(zoomDist));
-      targetZoomLevel = zoomLevel;
-      lastZoomDir = 1;
+      isZoomedIn = true; zoomLevel = Math.min(MAX_ZOOM_PCT, distanceToZoomPercent(zoomDist));
+      targetZoomLevel = zoomLevel; lastZoomDir = 1;
       renderZoomButtons();
       isProgrammaticZoom = true;
       startCameraTransition(modelCenter.clone().add(offset), modelCenter, 0.35);
-      lastSyncedDist = zoomDist;
-      isProgrammaticZoom = false;
+      lastSyncedDist = zoomDist; isProgrammaticZoom = false;
       showButtonName(`Zoom +${Math.round(zoomLevel)}%`);
     }
 
@@ -1933,9 +1629,7 @@
     function openCloseModal() {
       if (isCloseModalOpen || closedBanner.classList.contains('show')) return;
       isCloseModalOpen = true;
-      draggingPart = null;
-      tappedPart = null;
-      controls.enabled = true;
+      draggingPart = null; tappedPart = null; controls.enabled = true;
       closeModal.classList.add('show');
     }
 
@@ -1947,70 +1641,45 @@
     document.getElementById('btnCloseYes').onclick = () => {
       closeCloseModal();
       try {
-        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        if (window.Capacitor?.Plugins?.App) {
           window.Capacitor.Plugins.App.exitApp();
           return;
         }
       } catch (_) {}
       try { window.close(); } catch (_) {}
-      setTimeout(() => {
-        closedBanner.classList.add('show');
-      }, 120);
+      setTimeout(() => closedBanner.classList.add('show'), 120);
     };
-    document.getElementById('btnCloseNo').onclick = () => {
-      closeCloseModal();
-    };
-    document.getElementById('btnReopenViewer').onclick = () => {
-      closedBanner.classList.remove('show');
-    };
+    document.getElementById('btnCloseNo').onclick = closeCloseModal;
+    document.getElementById('btnReopenViewer').onclick = () => closedBanner.classList.remove('show');
 
     const donateOverlay = document.getElementById('donate-qr-overlay');
     const donateQrCard = document.getElementById('donateQrCard');
     const btnDonateHeart = document.getElementById('btnDonateHeart');
     const btnCloseDonateQr = document.getElementById('btnCloseDonateQr');
-    let qrCloseTimer = null;
-    let isQrClosing = false;
+    let qrCloseTimer = null, isQrClosing = false;
 
     function syncHeartOriginOffset() {
       const heartRect = btnDonateHeart.getBoundingClientRect();
       const cardRect = donateQrCard.getBoundingClientRect();
-      const heartCx = heartRect.left + heartRect.width * 0.5;
-      const heartCy = heartRect.top + heartRect.height * 0.5;
-      const cardCx = cardRect.left + cardRect.width * 0.5;
-      const cardCy = cardRect.top + cardRect.height * 0.5;
-      donateQrCard.style.setProperty('--qr-tx', `${Math.round(heartCx - cardCx)}px`);
-      donateQrCard.style.setProperty('--qr-ty', `${Math.round(heartCy - cardCy)}px`);
+      donateQrCard.style.setProperty('--qr-tx', `${Math.round((heartRect.left + heartRect.width * 0.5) - (cardRect.left + cardRect.width * 0.5))}px`);
+      donateQrCard.style.setProperty('--qr-ty', `${Math.round((heartRect.top + heartRect.height * 0.5) - (cardRect.top + cardRect.height * 0.5))}px`);
     }
 
     function openDonateQr() {
-      clearTimeout(qrCloseTimer);
-      isQrClosing = false;
-      draggingPart = null;
-      tappedPart = null;
-      controls.enabled = false;
-
-      donateOverlay.classList.remove('closing');
-      donateOverlay.classList.add('open');
+      clearTimeout(qrCloseTimer); isQrClosing = false;
+      draggingPart = null; tappedPart = null; controls.enabled = false;
+      donateOverlay.classList.remove('closing'); donateOverlay.classList.add('open');
       syncHeartOriginOffset();
-
-      requestAnimationFrame(() => {
-        syncHeartOriginOffset();
-        btnDonateHeart.classList.add('morph-out');
-      });
+      requestAnimationFrame(() => { syncHeartOriginOffset(); btnDonateHeart.classList.add('morph-out'); });
     }
 
     function closeDonateQr() {
       if (!donateOverlay.classList.contains('open') || isQrClosing) return;
-      isQrClosing = true;
-      syncHeartOriginOffset();
-
-      donateOverlay.classList.add('closing');
-      donateOverlay.classList.remove('open');
-
+      isQrClosing = true; syncHeartOriginOffset();
+      donateOverlay.classList.add('closing'); donateOverlay.classList.remove('open');
       clearTimeout(qrCloseTimer);
       qrCloseTimer = setTimeout(() => {
-        donateOverlay.classList.remove('closing');
-        btnDonateHeart.classList.remove('morph-out');
+        donateOverlay.classList.remove('closing'); btnDonateHeart.classList.remove('morph-out');
         isQrClosing = false;
         if (!isCloseModalOpen) controls.enabled = true;
       }, 360);
@@ -2018,12 +1687,10 @@
 
     btnDonateHeart.addEventListener('click', openDonateQr);
     btnCloseDonateQr.addEventListener('click', closeDonateQr);
-    donateOverlay.addEventListener('click', (e) => {
-      if (e.target === donateOverlay) closeDonateQr();
-    });
+    donateOverlay.addEventListener('click', (e) => { if (e.target === donateOverlay) closeDonateQr(); });
 
-    // 1) Handle Android Native System Edge-Swipe Back Gesture (Capacitor App plugin + History fallback)
-    function handleSystemBackTrigger() {
+    // Native MainActivity + Capacitor App + History Edge-Swipe Quit Handler
+    window.triggerAppQuitModal = function () {
       const introOverlay = document.getElementById('intro-overlay');
       if (introOverlay && !introOverlay.classList.contains('hide')) return;
       if (donateOverlay.classList.contains('open')) {
@@ -2035,30 +1702,33 @@
         return;
       }
       openCloseModal();
+    };
+
+    function handleSystemBackTrigger() {
+      window.triggerAppQuitModal();
     }
 
     try {
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+      if (window.Capacitor?.Plugins?.App) {
         window.Capacitor.Plugins.App.addListener('backButton', () => {
-          handleSystemBackTrigger();
+          window.triggerAppQuitModal();
         });
       }
     } catch (_) {}
 
     document.addEventListener('backbutton', (e) => {
       e.preventDefault();
-      handleSystemBackTrigger();
+      window.triggerAppQuitModal();
     }, false);
 
     try {
       window.history.pushState({ raychemApp: true }, '');
       window.addEventListener('popstate', () => {
         window.history.pushState({ raychemApp: true }, '');
-        handleSystemBackTrigger();
+        window.triggerAppQuitModal();
       });
     } catch (_) {}
 
-    // 2) Handle WebView Corner / Extreme Edge Horizontal Swipe (left or right corner)
     const EDGE_SWIPE_ZONE = 64;
     let edgeSwipeStart = null;
     window.addEventListener('pointerdown', (e) => {
@@ -2072,35 +1742,26 @@
 
     window.addEventListener('pointerup', (e) => {
       if (!edgeSwipeStart) return;
-      const start = edgeSwipeStart;
-      edgeSwipeStart = null;
+      const start = edgeSwipeStart; edgeSwipeStart = null;
       if (isCloseModalOpen || donateOverlay.classList.contains('open')) return;
-      const dx = e.clientX - start.x;
-      const dy = e.clientY - start.y;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
       const fromLeft = start.x <= EDGE_SWIPE_ZONE && dx > 54;
       const fromRight = start.x >= window.innerWidth - EDGE_SWIPE_ZONE && dx < -54;
       if ((fromLeft || fromRight) && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        openCloseModal();
+        window.triggerAppQuitModal();
       }
     }, { capture: true, passive: true });
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
       if (e.target !== renderer.domElement || isCloseModalOpen || donateOverlay.classList.contains('open')) return;
-      camAnim = null;
-      holdZoomDir = 0;
-      pointerDownPos = { x: e.clientX, y: e.clientY };
-      hasMoved = false;
-      draggingPart = null;
-      tappedPart = null;
-
+      camAnim = null; holdZoomDir = 0;
+      pointerDownPos = { x: e.clientX, y: e.clientY }; hasMoved = false; draggingPart = null; tappedPart = null;
       const picked = pickPartGroupAtPointer(e, transparencyMode);
-      if (picked && picked.group) {
+      if (picked?.group) {
         tappedPart = picked.group;
         if (!partsLocked && !transparencyMode && !fixPanMode) {
-          draggingPart = picked.group;
-          controls.enabled = false;
-          const camDir = new THREE.Vector3();
-          camera.getWorldDirection(camDir);
+          draggingPart = picked.group; controls.enabled = false;
+          const camDir = new THREE.Vector3(); camera.getWorldDirection(camDir);
           dragPlane.setFromNormalAndCoplanarPoint(camDir, picked.hit.point);
           raycaster.ray.intersectPlane(dragPlane, intersectPoint);
           dragOffset.copy(intersectPoint).sub(picked.group.userData.manualOffset);
@@ -2113,17 +1774,14 @@
       if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 6) hasMoved = true;
       if (partsLocked || transparencyMode || fixPanMode) return;
       if (draggingPart && hasMoved) {
-        updatePointer(e);
-        raycaster.setFromCamera(pointer, camera);
+        updatePointer(e); raycaster.setFromCamera(pointer, camera);
         if (raycaster.ray.intersectPlane(dragPlane, intersectPoint)) {
           const newOffset = intersectPoint.sub(dragOffset);
           const candidate = draggingPart.userData.manualOffset.clone();
           if (isLinearDrag) {
             if (draggingPart.userData.axis === 'x') candidate.set(newOffset.x, 0, 0);
             else candidate.set(0, newOffset.y, 0);
-          } else {
-            candidate.copy(newOffset);
-          }
+          } else candidate.copy(newOffset);
           clampManualOffset(draggingPart, candidate, progress);
           draggingPart.userData.manualOffset.copy(candidate);
         }
@@ -2132,37 +1790,21 @@
 
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (isCloseModalOpen || donateOverlay.classList.contains('open')) return;
-      const clickedPart = tappedPart || draggingPart;
-      const wasClick = !hasMoved;
-      if (draggingPart) {
-        draggingPart = null;
-        controls.enabled = true;
-      }
+      const clickedPart = tappedPart || draggingPart, wasClick = !hasMoved;
+      if (draggingPart) { draggingPart = null; controls.enabled = true; }
       tappedPart = null;
-
-      if (!wasClick) {
-        lastTapTime = 0;
-        return;
-      }
-
+      if (!wasClick) { lastTapTime = 0; return; }
       const now = performance.now();
       const distFromLast = Math.hypot(e.clientX - lastTapPos.x, e.clientY - lastTapPos.y);
       if (now - lastTapTime < 320 && distFromLast < 36) {
-        clearTimeout(pendingClickTimer);
-        pendingClickTimer = null;
-        lastTapTime = 0;
-        triggerDoubleTapZoom(e.clientX, e.clientY);
+        clearTimeout(pendingClickTimer); pendingClickTimer = null; lastTapTime = 0;
+        triggerDoubleTapZoom();
         return;
       }
-
-      lastTapTime = now;
-      lastTapPos = { x: e.clientX, y: e.clientY };
+      lastTapTime = now; lastTapPos = { x: e.clientX, y: e.clientY };
       if (clickedPart) {
         clearTimeout(pendingClickTimer);
-        pendingClickTimer = setTimeout(() => {
-          pendingClickTimer = null;
-          handleSingleTapAction(clickedPart);
-        }, 240);
+        pendingClickTimer = setTimeout(() => { pendingClickTimer = null; handleSingleTapAction(clickedPart); }, 240);
       }
     });
 
@@ -2197,9 +1839,7 @@
       } else {
         dockIconsGroup.classList.remove('collapsed');
         dockScrollTimer = setTimeout(() => {
-          if (!dockIconsGroup.classList.contains('collapsed')) {
-            dockIconsGroup.classList.add('scrollable');
-          }
+          if (!dockIconsGroup.classList.contains('collapsed')) dockIconsGroup.classList.add('scrollable');
         }, 860);
       }
       btnDockToggle.classList.toggle('collapsed', collapsed);
@@ -2209,9 +1849,7 @@
 
     function syncFixUI() {
       controls.enableRotate = !fixPanMode;
-      controls.touches = fixPanMode
-        ? { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN }
-        : { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+      controls.touches = fixPanMode ? { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN } : { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
       btnFix.classList.toggle('active', fixPanMode);
       btnFix.setAttribute('aria-pressed', String(fixPanMode));
     }
@@ -2230,242 +1868,108 @@
     }
 
     function setExplodeAssembleState(explode) {
-      isExplodedState = explode;
-      renderExplodeAssembleIcon();
+      isExplodedState = explode; renderExplodeAssembleIcon();
       if (explode) target = 0;
-      else {
-        target = 1;
-        partGroups.forEach(g => g.userData.manualOffset.set(0, 0, 0));
-      }
+      else { target = 1; partGroups.forEach(g => g.userData.manualOffset.set(0, 0, 0)); }
     }
 
     function resetAllViewer() {
-      camAnim = null;
-      isZoomedIn = false;
-      zoomLevel = 0;
-      targetZoomLevel = 0;
-      lastZoomDir = 0;
-      holdZoomDir = 0;
-      clearTimeout(holdStartTimer);
-      renderZoomButtons();
+      camAnim = null; isZoomedIn = false; zoomLevel = 0; targetZoomLevel = 0; lastZoomDir = 0; holdZoomDir = 0;
+      clearTimeout(holdStartTimer); renderZoomButtons();
 
-      fixPanMode = false;
-      syncFixUI();
+      fixPanMode = false; syncFixUI();
+      controls.autoRotate = false; btnAutoRotate.classList.remove('active');
+      isLinearDrag = true; iconLinear.style.display = 'block'; iconFree.style.display = 'none'; btnDragMode.classList.add('active');
+      partsLocked = false; draggingPart = null; tappedPart = null; controls.enabled = true; syncLockUI();
 
-      controls.autoRotate = false;
-      btnAutoRotate.classList.remove('active');
+      isolateMode = false; isolatedPart = null; partGroups.forEach(g => { g.visible = true; });
+      btnIsolate.classList.remove('active'); btnIsolate.setAttribute('aria-pressed', 'false');
 
-      isLinearDrag = true;
-      iconLinear.style.display = 'block';
-      iconFree.style.display = 'none';
-      btnDragMode.classList.add('active');
-
-      partsLocked = false;
-      draggingPart = null;
-      tappedPart = null;
-      controls.enabled = true;
-      syncLockUI();
-
-      isolateMode = false;
-      isolatedPart = null;
-      partGroups.forEach(g => { g.visible = true; });
-      btnIsolate.classList.remove('active');
-      btnIsolate.setAttribute('aria-pressed', 'false');
-
-      transparencyMode = false;
-      btnXRay.classList.remove('active');
-      btnXRay.setAttribute('aria-pressed', 'false');
+      transparencyMode = false; btnXRay.classList.remove('active'); btnXRay.setAttribute('aria-pressed', 'false');
       partGroups.forEach(g => setGroupTransparency(g, false));
 
-      bootCrossSection = false;
-      btnCrossSection.classList.remove('active');
-      btnCrossSection.setAttribute('aria-pressed', 'false');
+      bootCrossSection = false; btnCrossSection.classList.remove('active'); btnCrossSection.setAttribute('aria-pressed', 'false');
       partGroups.forEach(g => applyGroupSection(g, false));
 
-      wireframeOn = false;
-      allMeshMaterials.forEach(m => { m.wireframe = false; m.needsUpdate = true; });
-      btnWireframe.classList.remove('active');
-
-      labelsOn = false;
-      labelsLayer.classList.remove('visible');
-      btnLabels.classList.remove('active');
-
+      wireframeOn = false; allMeshMaterials.forEach(m => { m.wireframe = false; m.needsUpdate = true; }); btnWireframe.classList.remove('active');
+      labelsOn = false; labelsLayer.classList.remove('visible'); btnLabels.classList.remove('active');
       setDockCollapsed(false);
 
-      target = null;
-      progress = 1;
-      isExplodedState = false;
-      renderExplodeAssembleIcon();
+      target = null; progress = 1; isExplodedState = false; renderExplodeAssembleIcon();
       partGroups.forEach(g => g.userData.manualOffset.set(0, 0, 0));
 
       isProgrammaticZoom = true;
-      camera.position.copy(DEFAULT_CAM_POS);
-      controls.target.copy(DEFAULT_TARGET);
-      controls.update();
-      lastSyncedDist = DEFAULT_DIST;
-      isProgrammaticZoom = false;
-
+      camera.position.copy(DEFAULT_CAM_POS); controls.target.copy(DEFAULT_TARGET); controls.update();
+      lastSyncedDist = DEFAULT_DIST; isProgrammaticZoom = false;
       showButtonName('Reset');
     }
 
-    renderExplodeAssembleIcon();
-    syncFixUI();
-    syncLockUI();
-    renderZoomButtons();
+    renderExplodeAssembleIcon(); syncFixUI(); syncLockUI(); renderZoomButtons();
 
     function bindHoldZoomButton(btn, dir) {
       let activePointerId = null;
-
       const finishPress = (shouldTap) => {
-        clearTimeout(holdStartTimer);
-        holdStartTimer = null;
-        const wasHold = holdTriggered;
-        holdTriggered = false;
-        if (holdZoomDir === dir) {
-          holdZoomDir = 0;
-          renderZoomButtons();
-        }
-        if (shouldTap && !wasHold) {
-          tapButtonZoom(dir);
-        }
+        clearTimeout(holdStartTimer); holdStartTimer = null;
+        const wasHold = holdTriggered; holdTriggered = false;
+        if (holdZoomDir === dir) { holdZoomDir = 0; renderZoomButtons(); }
+        if (shouldTap && !wasHold) tapButtonZoom(dir);
       };
-
       btn.addEventListener('pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-        e.preventDefault();
-        e.stopPropagation();
-        activePointerId = e.pointerId;
-        if (btn.setPointerCapture) {
-          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-        }
-        clearTimeout(holdStartTimer);
-        holdTriggered = false;
-        camAnim = null;
-
+        e.preventDefault(); e.stopPropagation(); activePointerId = e.pointerId;
+        try { btn.setPointerCapture?.(e.pointerId); } catch (_) {}
+        clearTimeout(holdStartTimer); holdTriggered = false; camAnim = null;
         holdStartTimer = setTimeout(() => {
-          holdTriggered = true;
-          holdZoomDir = dir;
-          lastZoomDir = dir;
-          targetZoomLevel = zoomLevel;
-          renderZoomButtons();
+          holdTriggered = true; holdZoomDir = dir; lastZoomDir = dir; targetZoomLevel = zoomLevel; renderZoomButtons();
         }, 250);
       });
-
       btn.addEventListener('pointerup', (e) => {
         if (activePointerId !== null && e.pointerId !== activePointerId) return;
-        activePointerId = null;
-        e.preventDefault();
-        e.stopPropagation();
-        finishPress(true);
+        activePointerId = null; e.preventDefault(); e.stopPropagation(); finishPress(true);
       });
-
       btn.addEventListener('pointercancel', (e) => {
         if (activePointerId !== null && e.pointerId !== activePointerId) return;
-        activePointerId = null;
-        finishPress(false);
+        activePointerId = null; finishPress(false);
       });
     }
 
     bindHoldZoomButton(btnZoomIn, 1);
     bindHoldZoomButton(btnZoomOut, -1);
 
-    btnFix.onclick = () => {
-      fixPanMode = !fixPanMode;
-      draggingPart = null;
-      syncFixUI();
-      showButtonName(fixPanMode ? 'Fix: Straight Move ON' : 'Fix: Rotate ON');
-    };
+    btnFix.onclick = () => { fixPanMode = !fixPanMode; draggingPart = null; syncFixUI(); showButtonName(fixPanMode ? 'Fix: Straight Move ON' : 'Fix: Rotate ON'); };
     btnReset.onclick = resetAllViewer;
-    btnAutoRotate.onclick = () => {
-      controls.autoRotate = !controls.autoRotate;
-      btnAutoRotate.classList.toggle('active', controls.autoRotate);
-      showButtonName('Auto Rotate');
-    };
+    btnAutoRotate.onclick = () => { controls.autoRotate = !controls.autoRotate; btnAutoRotate.classList.toggle('active', controls.autoRotate); showButtonName('Auto Rotate'); };
     btnIso.onclick = () => {
-      camAnim = null;
-      holdZoomDir = 0;
-      isZoomedIn = false;
-      zoomLevel = 0;
-      targetZoomLevel = 0;
-      lastZoomDir = 0;
-      renderZoomButtons();
-      isProgrammaticZoom = true;
-      startCameraTransition(DEFAULT_CAM_POS, DEFAULT_TARGET, 0.35);
-      lastSyncedDist = DEFAULT_DIST;
-      isProgrammaticZoom = false;
+      camAnim = null; holdZoomDir = 0; isZoomedIn = false; zoomLevel = 0; targetZoomLevel = 0; lastZoomDir = 0; renderZoomButtons();
+      isProgrammaticZoom = true; startCameraTransition(DEFAULT_CAM_POS, DEFAULT_TARGET, 0.35); lastSyncedDist = DEFAULT_DIST; isProgrammaticZoom = false;
       showButtonName('Isometric View');
     };
     btnDragMode.onclick = () => {
-      if (partsLocked) {
-        showButtonName('Drag Locked');
-        return;
-      }
-      isLinearDrag = !isLinearDrag;
-      iconLinear.style.display = isLinearDrag ? 'block' : 'none';
-      iconFree.style.display = isLinearDrag ? 'none' : 'block';
-      btnDragMode.classList.toggle('active', isLinearDrag);
-      showButtonName(isLinearDrag ? 'Linear Drag' : 'Free Drag');
+      if (partsLocked) { showButtonName('Drag Locked'); return; }
+      isLinearDrag = !isLinearDrag; iconLinear.style.display = isLinearDrag ? 'block' : 'none'; iconFree.style.display = isLinearDrag ? 'none' : 'block';
+      btnDragMode.classList.toggle('active', isLinearDrag); showButtonName(isLinearDrag ? 'Linear Drag' : 'Free Drag');
     };
-    btnExplodeAssemble.onclick = () => {
-      setExplodeAssembleState(!isExplodedState);
-      showButtonName('Explode / Assemble');
-    };
+    btnExplodeAssemble.onclick = () => { setExplodeAssembleState(!isExplodedState); showButtonName('Explode / Assemble'); };
     btnCrossSection.onclick = () => {
-      bootCrossSection = !bootCrossSection;
-      btnCrossSection.classList.toggle('active', bootCrossSection);
-      btnCrossSection.setAttribute('aria-pressed', String(bootCrossSection));
-      if (!bootCrossSection) {
-        partGroups.forEach(g => applyGroupSection(g, false));
-        showButtonName('Cross-Section OFF');
-      } else {
-        showButtonName('Cross-Section: Tap a Part');
-      }
+      bootCrossSection = !bootCrossSection; btnCrossSection.classList.toggle('active', bootCrossSection); btnCrossSection.setAttribute('aria-pressed', String(bootCrossSection));
+      if (!bootCrossSection) { partGroups.forEach(g => applyGroupSection(g, false)); showButtonName('Cross-Section OFF'); }
+      else showButtonName('Cross-Section: Tap a Part');
     };
-    btnWireframe.onclick = () => {
-      wireframeOn = !wireframeOn;
-      allMeshMaterials.forEach(m => { m.wireframe = wireframeOn; m.needsUpdate = true; });
-      btnWireframe.classList.toggle('active', wireframeOn);
-      showButtonName('Wireframe');
-    };
+    btnWireframe.onclick = () => { wireframeOn = !wireframeOn; allMeshMaterials.forEach(m => { m.wireframe = wireframeOn; m.needsUpdate = true; }); btnWireframe.classList.toggle('active', wireframeOn); showButtonName('Wireframe'); };
     btnXRay.onclick = () => {
-      transparencyMode = !transparencyMode;
-      btnXRay.classList.toggle('active', transparencyMode);
-      btnXRay.setAttribute('aria-pressed', String(transparencyMode));
-      if (!transparencyMode) {
-        partGroups.forEach(g => setGroupTransparency(g, false));
-        showButtonName('Transparency OFF');
-      } else {
-        showButtonName('Transparency: Tap Parts');
-      }
+      transparencyMode = !transparencyMode; btnXRay.classList.toggle('active', transparencyMode); btnXRay.setAttribute('aria-pressed', String(transparencyMode));
+      if (!transparencyMode) { partGroups.forEach(g => setGroupTransparency(g, false)); showButtonName('Transparency OFF'); }
+      else showButtonName('Transparency: Tap Parts');
     };
-    btnLabels.onclick = () => {
-      labelsOn = !labelsOn;
-      labelsLayer.classList.toggle('visible', labelsOn);
-      btnLabels.classList.toggle('active', labelsOn);
-      showButtonName('Part Labels');
-    };
-    btnIsolate.onclick = () => {
-      isolateMode = !isolateMode;
-      isolatedPart = null;
-      applyIsolation();
-      showButtonName(isolateMode ? 'Isolate: Tap a Part' : 'Isolate OFF');
-    };
-    btnLockParts.onclick = () => {
-      partsLocked = !partsLocked;
-      draggingPart = null;
-      controls.enabled = true;
-      syncLockUI();
-      showButtonName(partsLocked ? 'Lock Drag ON' : 'Lock Drag OFF');
-    };
+    btnLabels.onclick = () => { labelsOn = !labelsOn; labelsLayer.classList.toggle('visible', labelsOn); btnLabels.classList.toggle('active', labelsOn); showButtonName('Part Labels'); };
+    btnIsolate.onclick = () => { isolateMode = !isolateMode; isolatedPart = null; applyIsolation(); showButtonName(isolateMode ? 'Isolate: Tap a Part' : 'Isolate OFF'); };
+    btnLockParts.onclick = () => { partsLocked = !partsLocked; draggingPart = null; controls.enabled = true; syncLockUI(); showButtonName(partsLocked ? 'Lock Drag ON' : 'Lock Drag OFF'); };
 
     let dockSwipeStartY = null;
-    btnDockToggle.addEventListener('pointerdown', (e) => {
-      dockSwipeStartY = e.clientY;
-    });
+    btnDockToggle.addEventListener('pointerdown', (e) => { dockSwipeStartY = e.clientY; });
     btnDockToggle.addEventListener('pointerup', (e) => {
       if (dockSwipeStartY === null) return;
-      const dy = e.clientY - dockSwipeStartY;
-      dockSwipeStartY = null;
+      const dy = e.clientY - dockSwipeStartY; dockSwipeStartY = null;
       if (dy < -18) setDockCollapsed(false);
       else if (dy > 18) setDockCollapsed(true);
       else setDockCollapsed(!dockIconsGroup.classList.contains('collapsed'));
@@ -2482,20 +1986,13 @@
 
       const introTimers = [];
       const finishIntro = () => {
-        introTimers.forEach(id => clearTimeout(id));
-        introTimers.length = 0;
+        introTimers.forEach(id => clearTimeout(id)); introTimers.length = 0;
         overlay.classList.add('hide');
-        rightDock.classList.remove('intro-hidden');
-        btnDonateHeart.classList.remove('intro-hidden');
-        creditFooter.classList.remove('intro-hidden');
-        xyzGizmo.classList.remove('intro-hidden');
-        if (!dockIconsGroup.classList.contains('collapsed')) {
-          dockIconsGroup.classList.add('scrollable');
-        }
+        rightDock.classList.remove('intro-hidden'); btnDonateHeart.classList.remove('intro-hidden');
+        creditFooter.classList.remove('intro-hidden'); xyzGizmo.classList.remove('intro-hidden');
+        if (!dockIconsGroup.classList.contains('collapsed')) dockIconsGroup.classList.add('scrollable');
       };
-
       btnSkipIntro.addEventListener('click', finishIntro);
-
       requestAnimationFrame(() => titleWrap.classList.add('show'));
       introTimers.push(setTimeout(() => { titleWrap.classList.remove('show'); titleWrap.classList.add('fade-out'); }, 1900));
       introTimers.push(setTimeout(() => { overlay.classList.add('logo-stage'); logoWrap.classList.add('show'); }, 2650));
@@ -2513,80 +2010,46 @@
     let projectedGizmoPoints = [];
 
     function drawXYZGizmo() {
-      const w = gizmoCanvas.width, h = gizmoCanvas.height;
-      const cx = w / 2, cy = h / 2, len = 42;
+      const w = gizmoCanvas.width, h = gizmoCanvas.height, cx = w / 2, cy = h / 2, len = 42;
       gCtx.clearRect(0, 0, w, h);
-
       camQuatInv.copy(camera.quaternion).invert();
       projectedGizmoPoints = gizmoAxes.map(a => {
         const v = a.vec.clone().applyQuaternion(camQuatInv);
-        const ex = cx + v.x * len;
-        const ey = cy - v.y * len;
-        return { label: a.label, x: v.x, y: v.y, z: v.z, color: a.color, ex, ey };
+        return { label: a.label, x: v.x, y: v.y, z: v.z, color: a.color, ex: cx + v.x * len, ey: cy - v.y * len };
       }).sort((a, b) => a.z - b.z);
 
       projectedGizmoPoints.forEach(p => {
-        gCtx.beginPath();
-        gCtx.moveTo(cx, cy);
-        gCtx.lineTo(p.ex, p.ey);
-        gCtx.strokeStyle = p.color;
-        gCtx.lineWidth = 4.5;
-        gCtx.lineCap = 'round';
-        gCtx.stroke();
-
-        gCtx.beginPath();
-        gCtx.arc(p.ex, p.ey, 12, 0, Math.PI * 2);
-        gCtx.fillStyle = p.color;
-        gCtx.fill();
-
-        gCtx.fillStyle = '#ffffff';
-        gCtx.font = 'bold 13px system-ui, sans-serif';
-        gCtx.textAlign = 'center';
-        gCtx.textBaseline = 'middle';
-        gCtx.fillText(p.label, p.ex, p.ey + 0.5);
+        gCtx.beginPath(); gCtx.moveTo(cx, cy); gCtx.lineTo(p.ex, p.ey);
+        gCtx.strokeStyle = p.color; gCtx.lineWidth = 4.5; gCtx.lineCap = 'round'; gCtx.stroke();
+        gCtx.beginPath(); gCtx.arc(p.ex, p.ey, 12, 0, Math.PI * 2); gCtx.fillStyle = p.color; gCtx.fill();
+        gCtx.fillStyle = '#ffffff'; gCtx.font = 'bold 13px system-ui, sans-serif';
+        gCtx.textAlign = 'center'; gCtx.textBaseline = 'middle'; gCtx.fillText(p.label, p.ex, p.ey + 0.5);
       });
-
-      gCtx.beginPath();
-      gCtx.arc(cx, cy, 4, 0, Math.PI * 2);
-      gCtx.fillStyle = '#0f172a';
-      gCtx.fill();
+      gCtx.beginPath(); gCtx.arc(cx, cy, 4, 0, Math.PI * 2); gCtx.fillStyle = '#0f172a'; gCtx.fill();
     }
 
     gizmoCanvas.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       if (isCloseModalOpen || donateOverlay.classList.contains('open')) return;
       const rect = gizmoCanvas.getBoundingClientRect();
-      const scaleX = gizmoCanvas.width / rect.width;
-      const scaleY = gizmoCanvas.height / rect.height;
-      const px = (e.clientX - rect.left) * scaleX;
-      const py = (e.clientY - rect.top) * scaleY;
-
-      let hitAxis = null;
-      let bestDist = 26;
+      const px = (e.clientX - rect.left) * (gizmoCanvas.width / rect.width);
+      const py = (e.clientY - rect.top) * (gizmoCanvas.height / rect.height);
+      let hitAxis = null, bestDist = 26;
       for (let i = projectedGizmoPoints.length - 1; i >= 0; i--) {
         const p = projectedGizmoPoints[i];
         const d = Math.hypot(px - p.ex, py - p.ey);
-        if (d <= bestDist) {
-          bestDist = d;
-          hitAxis = p.label;
-        }
+        if (d <= bestDist) { bestDist = d; hitAxis = p.label; }
       }
       if (hitAxis) setAxisView(hitAxis);
     });
 
-    const clock = new THREE.Clock();
-    const box = new THREE.Box3();
-    const center = new THREE.Vector3();
-
+    const clock = new THREE.Clock(), box = new THREE.Box3(), center = new THREE.Vector3();
     function updateLabels() {
       if (!labelsOn) return;
       partGroups.forEach(group => {
         const pin = pinMap.get(group);
         if (!group.visible) { pin.style.display = 'none'; return; }
-        box.setFromObject(group);
-        box.getCenter(center);
-        center.y = box.max.y + 0.18;
-        center.project(camera);
+        box.setFromObject(group); box.getCenter(center); center.y = box.max.y + 0.18; center.project(camera);
         if (center.z > 1) { pin.style.display = 'none'; return; }
         pin.style.display = 'block';
         pin.style.left = `${(center.x * 0.5 + 0.5) * window.innerWidth}px`;
@@ -2608,21 +2071,14 @@
 
       if (holdZoomDir !== 0) {
         const curDist = camera.position.distanceTo(controls.target);
-        const factor = Math.exp(-holdZoomDir * dt * 1.45);
-        const nextDist = THREE.MathUtils.clamp(curDist * factor, MIN_ZOOM_DIST, MAX_ZOOM_DIST);
+        const nextDist = THREE.MathUtils.clamp(curDist * Math.exp(-holdZoomDir * dt * 1.45), MIN_ZOOM_DIST, MAX_ZOOM_DIST);
         const dirVec = camera.position.clone().sub(controls.target).normalize().multiplyScalar(nextDist);
-        isProgrammaticZoom = true;
-        camera.position.copy(controls.target).add(dirVec);
-        isProgrammaticZoom = false;
+        isProgrammaticZoom = true; camera.position.copy(controls.target).add(dirVec); isProgrammaticZoom = false;
 
         const updatedDist = camera.position.distanceTo(controls.target);
-        zoomLevel = distanceToZoomPercent(updatedDist);
-        targetZoomLevel = zoomLevel;
-        lastSyncedDist = updatedDist;
+        zoomLevel = distanceToZoomPercent(updatedDist); targetZoomLevel = zoomLevel; lastSyncedDist = updatedDist;
         isZoomedIn = zoomLevel > 0;
-        if ((holdZoomDir > 0 && zoomLevel >= MAX_ZOOM_PCT - 0.1) || (holdZoomDir < 0 && zoomLevel <= -MAX_ZOOM_PCT + 0.1)) {
-          holdZoomDir = 0;
-        }
+        if ((holdZoomDir > 0 && zoomLevel >= MAX_ZOOM_PCT - 0.1) || (holdZoomDir < 0 && zoomLevel <= -MAX_ZOOM_PCT + 0.1)) holdZoomDir = 0;
         renderZoomButtons();
       } else if (camAnim) {
         camAnim.elapsed += dt;
@@ -2638,13 +2094,9 @@
 
       partGroups.forEach(group => {
         clampManualOffset(group, group.userData.manualOffset, progress);
-        const base = getBaseAxisOffset(group, progress);
-        const m = group.userData.manualOffset;
-        if (group.userData.axis === 'x') {
-          group.position.set(base + m.x, m.y, m.z);
-        } else {
-          group.position.set(m.x, base + m.y, m.z);
-        }
+        const base = getBaseAxisOffset(group, progress), m = group.userData.manualOffset;
+        if (group.userData.axis === 'x') group.position.set(base + m.x, m.y, m.z);
+        else group.position.set(m.x, base + m.y, m.z);
       });
 
       controls.update();

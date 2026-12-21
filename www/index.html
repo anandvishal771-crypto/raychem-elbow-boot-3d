@@ -126,42 +126,29 @@
       z-index: 10;
     }
 
-    #btnDonateHeart {
+    #btnDonateQr {
       position: fixed;
       top: 10px;
       right: 10px;
       width: 38px;
       height: 38px;
-      border: none;
-      background: transparent;
-      color: rgba(225, 29, 72, 0.72);
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: #111111;
+      color: #f8fafc;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 14;
       padding: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
     }
-    #btnDonateHeart.intro-hidden { opacity: 0; pointer-events: none; }
-    #btnDonateHeart.morph-out { opacity: 0; transform: scale(0.35); pointer-events: none; }
-    #btnDonateHeart svg {
-      width: 24px;
-      height: 24px;
-      fill: currentColor;
-      filter: drop-shadow(0 2px 6px rgba(225, 29, 72, 0.28));
-      animation: heartbeat72 0.8333s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      transform-origin: center;
-    }
-    #btnDonateHeart.morph-out svg { animation: none; }
-    @keyframes heartbeat72 {
-      0%   { transform: scale(1); }
-      14%  { transform: scale(1.26); }
-      28%  { transform: scale(1); }
-      42%  { transform: scale(1.16); }
-      70%  { transform: scale(1); }
-      100% { transform: scale(1); }
-    }
+    #btnDonateQr:active { transform: scale(0.92); }
+    #btnDonateQr.intro-hidden { opacity: 0; pointer-events: none; }
+    #btnDonateQr.morph-out { opacity: 0; transform: scale(0.35); pointer-events: none; }
+    #btnDonateQr svg { width: 21px; height: 21px; }
 
     #donate-qr-overlay {
       position: fixed;
@@ -386,6 +373,7 @@
       will-change: transform, opacity;
     }
 
+    #dockIconsGroup .icon-btn.dock-hidden { display: none; }
     #dockIconsGroup .icon-btn.drag-locked { opacity: 0.38; cursor: not-allowed; }
 
     #dockIconsGroup.collapsed {
@@ -455,6 +443,124 @@
       font-variant-numeric: tabular-nums;
       padding: 0 1px;
     }
+
+    #dockCustomizePopover {
+      position: fixed;
+      right: 56px;
+      bottom: 68px;
+      width: min(260px, calc(100vw - 74px));
+      max-height: min(64vh, 420px);
+      background: rgba(17, 17, 17, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 10px;
+      z-index: 30;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(26px, 24px, 0) scale(0.28);
+      transform-origin: bottom right;
+      transition:
+        transform 0.42s cubic-bezier(0.18, 0.9, 0.24, 1),
+        opacity 0.26s ease-out,
+        backdrop-filter 0.32s ease,
+        -webkit-backdrop-filter 0.32s ease,
+        visibility 0.32s ease;
+      will-change: transform, opacity, backdrop-filter;
+      contain: layout style paint;
+    }
+    #dockCustomizePopover.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    #dockCustomizePopover.closing {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      transform: translate3d(26px, 24px, 0) scale(0.28);
+      transition:
+        transform 0.34s cubic-bezier(0.4, 0, 0.8, 0.4),
+        opacity 0.24s ease-in 0.05s,
+        backdrop-filter 0.28s ease,
+        -webkit-backdrop-filter 0.28s ease,
+        visibility 0.34s ease;
+    }
+    .dock-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 2px 4px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .dock-popover-reset {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.66rem;
+      cursor: pointer;
+    }
+    .dock-popover-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 2px;
+    }
+    .dock-tool-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.76rem;
+    }
+    .dock-tool-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .dock-tool-left svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .dock-tool-toggle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #22c55e;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .dock-tool-toggle:active { transform: scale(0.9); }
+    .dock-tool-toggle.removed {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+    .dock-tool-toggle svg { width: 14px; height: 14px; }
 
     .credit-footer {
       position: fixed;
@@ -578,9 +684,14 @@
 
   <img src="icon.png" alt="Raychem Logo" class="top-logo" onerror="this.style.display='none'" />
 
-  <button id="btnDonateHeart" class="intro-hidden" type="button" title="Support / Donate" aria-label="Support / Donate">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+  <button id="btnDonateQr" class="intro-hidden" type="button" title="Support QR" aria-label="Support QR">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <path d="M14 14h3v3h-3z" />
+      <path d="M21 14v7h-4" />
+      <path d="M14 21h1" />
     </svg>
   </button>
 
@@ -602,8 +713,25 @@
   <div id="labels-layer"></div>
   <canvas id="xyz-gizmo" width="136" height="136" class="intro-hidden" title="X: Front, Y: Top, Z: Side"></canvas>
 
+  <div id="dockCustomizePopover" role="dialog" aria-label="Manage Dock Icons">
+    <div class="dock-popover-header">
+      <span>Vertical Dock Icons</span>
+      <button id="btnResetDockIcons" class="dock-popover-reset" type="button">Default</button>
+    </div>
+    <div id="dockCustomizeList" class="dock-popover-list"></div>
+  </div>
+
   <div id="rightDock" class="right-dock intro-hidden expanded">
     <div id="dockIconsGroup">
+      <button id="btnDockCustomize" class="icon-btn" data-name="Add / Remove Icons" title="Add or Remove Dock Icons" aria-label="Add or Remove Dock Icons" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="15" y2="6" />
+          <line x1="3" y1="12" x2="15" y2="12" />
+          <line x1="3" y1="18" x2="11" y2="18" />
+          <line x1="18" y1="14" x2="18" y2="20" />
+          <line x1="15" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
       <button id="btnZoomOut" class="icon-btn" data-name="Zoom Out" title="Zoom Out" aria-label="Zoom Out">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
           <line x1="5" y1="12" x2="19" y2="12" />
@@ -1654,45 +1782,202 @@
 
     const donateOverlay = document.getElementById('donate-qr-overlay');
     const donateQrCard = document.getElementById('donateQrCard');
-    const btnDonateHeart = document.getElementById('btnDonateHeart');
+    const btnDonateQr = document.getElementById('btnDonateQr');
     const btnCloseDonateQr = document.getElementById('btnCloseDonateQr');
     let qrCloseTimer = null, isQrClosing = false;
 
-    function syncHeartOriginOffset() {
-      const heartRect = btnDonateHeart.getBoundingClientRect();
+    function syncQrOriginOffset() {
+      const qrRect = btnDonateQr.getBoundingClientRect();
       const cardRect = donateQrCard.getBoundingClientRect();
-      donateQrCard.style.setProperty('--qr-tx', `${Math.round((heartRect.left + heartRect.width * 0.5) - (cardRect.left + cardRect.width * 0.5))}px`);
-      donateQrCard.style.setProperty('--qr-ty', `${Math.round((heartRect.top + heartRect.height * 0.5) - (cardRect.top + cardRect.height * 0.5))}px`);
+      donateQrCard.style.setProperty('--qr-tx', `${Math.round((qrRect.left + qrRect.width * 0.5) - (cardRect.left + cardRect.width * 0.5))}px`);
+      donateQrCard.style.setProperty('--qr-ty', `${Math.round((qrRect.top + qrRect.height * 0.5) - (cardRect.top + cardRect.height * 0.5))}px`);
     }
 
     function openDonateQr() {
       clearTimeout(qrCloseTimer); isQrClosing = false;
       draggingPart = null; tappedPart = null; controls.enabled = false;
       donateOverlay.classList.remove('closing'); donateOverlay.classList.add('open');
-      syncHeartOriginOffset();
-      requestAnimationFrame(() => { syncHeartOriginOffset(); btnDonateHeart.classList.add('morph-out'); });
+      syncQrOriginOffset();
+      requestAnimationFrame(() => { syncQrOriginOffset(); btnDonateQr.classList.add('morph-out'); });
     }
 
     function closeDonateQr() {
       if (!donateOverlay.classList.contains('open') || isQrClosing) return;
-      isQrClosing = true; syncHeartOriginOffset();
+      isQrClosing = true; syncQrOriginOffset();
       donateOverlay.classList.add('closing'); donateOverlay.classList.remove('open');
       clearTimeout(qrCloseTimer);
       qrCloseTimer = setTimeout(() => {
-        donateOverlay.classList.remove('closing'); btnDonateHeart.classList.remove('morph-out');
+        donateOverlay.classList.remove('closing'); btnDonateQr.classList.remove('morph-out');
         isQrClosing = false;
         if (!isCloseModalOpen) controls.enabled = true;
       }, 360);
     }
 
-    btnDonateHeart.addEventListener('click', openDonateQr);
+    btnDonateQr.addEventListener('click', openDonateQr);
     btnCloseDonateQr.addEventListener('click', closeDonateQr);
     donateOverlay.addEventListener('click', (e) => { if (e.target === donateOverlay) closeDonateQr(); });
 
-    // Native MainActivity + Capacitor App + History Back Handler Only
+    const dockCustomizePopover = document.getElementById('dockCustomizePopover');
+    const dockCustomizeList = document.getElementById('dockCustomizeList');
+    const btnDockCustomize = document.getElementById('btnDockCustomize');
+    const btnResetDockIcons = document.getElementById('btnResetDockIcons');
+    let popoverCloseTimer = null, isPopoverClosing = false;
+
+    const DOCK_STORAGE_KEY = 'raychem_dock_visible_ids_v3';
+    const DOCK_TOOL_META = [
+      { id: 'btnZoomOut',         name: 'Zoom Out' },
+      { id: 'btnZoomIn',          name: 'Zoom In' },
+      { id: 'btnFix',             name: 'Fix' },
+      { id: 'btnLockParts',       name: 'Lock Drag' },
+      { id: 'btnIsolate',         name: 'Isolate Part' },
+      { id: 'btnLabels',          name: 'Part Labels' },
+      { id: 'btnXRay',            name: 'Transparency' },
+      { id: 'btnWireframe',       name: 'Wireframe' },
+      { id: 'btnCrossSection',    name: 'Cross-Section' },
+      { id: 'btnExplodeAssemble', name: 'Explode / Assemble' },
+      { id: 'btnDragMode',        name: 'Drag Mode' },
+      { id: 'btnIso',             name: 'Isometric View' },
+      { id: 'btnAutoRotate',      name: 'Auto Rotate' },
+      { id: 'btnReset',           name: 'Reset' }
+    ];
+    const DEFAULT_VISIBLE_DOCK_IDS = [
+      'btnFix',
+      'btnLockParts',
+      'btnIsolate',
+      'btnCrossSection',
+      'btnExplodeAssemble',
+      'btnDragMode',
+      'btnIso'
+    ];
+
+    function loadVisibleDockIds() {
+      try {
+        const raw = localStorage.getItem(DOCK_STORAGE_KEY);
+        if (!raw) return [...DEFAULT_VISIBLE_DOCK_IDS];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [...DEFAULT_VISIBLE_DOCK_IDS];
+        const valid = new Set(DOCK_TOOL_META.map(t => t.id));
+        return parsed.filter(id => valid.has(id));
+      } catch (_) {
+        return [...DEFAULT_VISIBLE_DOCK_IDS];
+      }
+    }
+
+    let visibleDockIds = new Set(loadVisibleDockIds());
+
+    function renderDockCustomizeList() {
+      dockCustomizeList.innerHTML = '';
+      DOCK_TOOL_META.forEach(item => {
+        const btnEl = document.getElementById(item.id);
+        const isShown = visibleDockIds.has(item.id);
+        const svgEl = btnEl?.querySelector('svg');
+
+        const row = document.createElement('div');
+        row.className = 'dock-tool-item';
+
+        const left = document.createElement('div');
+        left.className = 'dock-tool-left';
+        if (svgEl) {
+          const clone = svgEl.cloneNode(true);
+          clone.removeAttribute('style');
+          left.appendChild(clone);
+        }
+        const label = document.createElement('span');
+        label.textContent = item.name;
+        left.appendChild(label);
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = `dock-tool-toggle ${isShown ? '' : 'removed'}`;
+        toggle.title = isShown ? `Remove ${item.name}` : `Add ${item.name}`;
+        toggle.setAttribute('aria-label', toggle.title);
+        toggle.innerHTML = isShown
+          ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>`;
+
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (visibleDockIds.has(item.id)) {
+            visibleDockIds.delete(item.id);
+            showButtonName(`Removed: ${item.name}`);
+          } else {
+            visibleDockIds.add(item.id);
+            showButtonName(`Added: ${item.name}`);
+          }
+          applyDockVisibility();
+        });
+
+        row.append(left, toggle);
+        dockCustomizeList.appendChild(row);
+      });
+    }
+
+    function applyDockVisibility() {
+      DOCK_TOOL_META.forEach(item => {
+        const btnEl = document.getElementById(item.id);
+        if (!btnEl) return;
+        btnEl.classList.toggle('dock-hidden', !visibleDockIds.has(item.id));
+      });
+      try { localStorage.setItem(DOCK_STORAGE_KEY, JSON.stringify([...visibleDockIds])); } catch (_) {}
+      renderDockCustomizeList();
+    }
+
+    function toggleDockCustomizePopover(forceState) {
+      const isCurrentlyOpen = dockCustomizePopover.classList.contains('open');
+      const next = typeof forceState === 'boolean' ? forceState : !isCurrentlyOpen;
+
+      clearTimeout(popoverCloseTimer);
+
+      if (next) {
+        isPopoverClosing = false;
+        renderDockCustomizeList();
+        dockCustomizePopover.classList.remove('closing');
+        requestAnimationFrame(() => {
+          dockCustomizePopover.classList.add('open');
+        });
+        btnDockCustomize.classList.add('active');
+        btnDockCustomize.setAttribute('aria-expanded', 'true');
+      } else {
+        if (!isCurrentlyOpen && !isPopoverClosing) return;
+        isPopoverClosing = true;
+        dockCustomizePopover.classList.add('closing');
+        dockCustomizePopover.classList.remove('open');
+        btnDockCustomize.classList.remove('active');
+        btnDockCustomize.setAttribute('aria-expanded', 'false');
+        popoverCloseTimer = setTimeout(() => {
+          dockCustomizePopover.classList.remove('closing');
+          isPopoverClosing = false;
+        }, 360);
+      }
+    }
+
+    btnDockCustomize.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDockCustomizePopover();
+      showButtonName('Manage Icons');
+    });
+
+    btnResetDockIcons.addEventListener('click', (e) => {
+      e.stopPropagation();
+      visibleDockIds = new Set(DEFAULT_VISIBLE_DOCK_IDS);
+      applyDockVisibility();
+      showButtonName('Default Icons Restored');
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!dockCustomizePopover.classList.contains('open')) return;
+      if (!dockCustomizePopover.contains(e.target) && !btnDockCustomize.contains(e.target)) {
+        toggleDockCustomizePopover(false);
+      }
+    });
+
     window.triggerAppQuitModal = function () {
       const introOverlay = document.getElementById('intro-overlay');
       if (introOverlay && !introOverlay.classList.contains('hide')) return;
+      if (dockCustomizePopover.classList.contains('open')) {
+        toggleDockCustomizePopover(false);
+        return;
+      }
       if (donateOverlay.classList.contains('open')) {
         closeDonateQr();
         return;
@@ -1703,10 +1988,6 @@
       }
       openCloseModal();
     };
-
-    function handleSystemBackTrigger() {
-      window.triggerAppQuitModal();
-    }
 
     try {
       if (window.Capacitor?.Plugins?.App) {
@@ -1731,6 +2012,7 @@
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
       if (e.target !== renderer.domElement || isCloseModalOpen || donateOverlay.classList.contains('open')) return;
+      toggleDockCustomizePopover(false);
       camAnim = null; holdZoomDir = 0;
       pointerDownPos = { x: e.clientX, y: e.clientY }; hasMoved = false; draggingPart = null; tappedPart = null;
       const picked = pickPartGroupAtPointer(e, transparencyMode);
@@ -1811,6 +2093,7 @@
     function setDockCollapsed(collapsed) {
       clearTimeout(dockScrollTimer);
       if (collapsed) {
+        toggleDockCustomizePopover(false);
         dockIconsGroup.classList.remove('scrollable');
         dockIconsGroup.classList.add('collapsed');
       } else {
@@ -1853,6 +2136,7 @@
     function resetAllViewer() {
       camAnim = null; isZoomedIn = false; zoomLevel = 0; targetZoomLevel = 0; lastZoomDir = 0; holdZoomDir = 0;
       clearTimeout(holdStartTimer); renderZoomButtons();
+      toggleDockCustomizePopover(false);
 
       fixPanMode = false; syncFixUI();
       controls.autoRotate = false; btnAutoRotate.classList.remove('active');
@@ -1881,7 +2165,7 @@
       showButtonName('Reset');
     }
 
-    renderExplodeAssembleIcon(); syncFixUI(); syncLockUI(); renderZoomButtons();
+    renderExplodeAssembleIcon(); syncFixUI(); syncLockUI(); renderZoomButtons(); applyDockVisibility();
 
     function bindHoldZoomButton(btn, dir) {
       let activePointerId = null;
@@ -1965,7 +2249,7 @@
       const finishIntro = () => {
         introTimers.forEach(id => clearTimeout(id)); introTimers.length = 0;
         overlay.classList.add('hide');
-        rightDock.classList.remove('intro-hidden'); btnDonateHeart.classList.remove('intro-hidden');
+        rightDock.classList.remove('intro-hidden'); btnDonateQr.classList.remove('intro-hidden');
         creditFooter.classList.remove('intro-hidden'); xyzGizmo.classList.remove('intro-hidden');
         if (!dockIconsGroup.classList.contains('collapsed')) dockIconsGroup.classList.add('scrollable');
       };

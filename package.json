@@ -2,19 +2,13 @@
   "name": "raychem-elbow-boot-3d",
   "version": "1.0.0",
   "private": true,
-  "description": "Raychem Elbow Boot — 3D Assembly Capacitor Android App",
   "scripts": {
-    "cap:add:android": "cap add android",
-    "cap:sync": "cap sync android",
-    "cap:open:android": "cap open android"
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
     "@capacitor/app": "^6.0.0",
     "@capacitor/core": "^6.0.0"
-  },
-  "devDependencies": {
-    "@capacitor/assets": "^3.0.0",
-    "@capacitor/cli": "^6.0.0"
   }
 }

@@ -1,51 +1,116 @@
-      - name: Apply icon.png to Android mipmaps & hook back gesture
+name: Build Raychem Elbow Boot 3D APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Prepare webDir (www)
+        run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then
+            cp index.html www/index.html
+          elif [ -f "www/index.html" ]; then
+            echo "Using existing www/index.html"
+          else
+            FOUND_HTML=$(find . -maxdepth 3 -name "*.html" ! -path "./node_modules/*" ! -path "./android/*" | head -n 1)
+            if [ -n "$FOUND_HTML" ]; then
+              cp "$FOUND_HTML" www/index.html
+            else
+              echo "No HTML file found in repository"
+              ls -la
+              exit 1
+            fi
+          fi
+          [ -f icon.png ] && cp icon.png www/icon.png || true
+          [ -f icon2.png ] && cp icon2.png www/icon2.png || true
+
+      - name: Install Capacitor dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || npm install
+          else
+            npm install
+          fi
+
+      - name: Add Android platform if missing
+        run: |
+          if [ ! -d "android" ]; then
+            ./node_modules/.bin/cap add android
+          fi
+          ./node_modules/.bin/cap sync android
+
+      - name: Force Android launcher icon from icon.png
         run: |
           python3 - <<'PY'
-          import glob, os, shutil
+          import glob, shutil
           from pathlib import Path
 
           icon = Path("icon.png")
-          if icon.exists():
-              for p in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"):
-                  shutil.copyfile(icon, p)
-              for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
-                  xml_path = Path("android/app/src/main/res/mipmap-anydpi-v26") / xml_name
-                  if xml_path.exists():
-                      xml_path.write_text(
-                          '<?xml version="1.0" encoding="utf-8"?>\n'
-                          '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
-                          '  <background android:drawable="@mipmap/ic_launcher_background"/>\n'
-                          '  <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
-                          '</adaptive-icon>\n'
-                      )
-              for fg in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher_foreground.png"):
-                  shutil.copyfile(icon, fg)
+          if not icon.exists():
+              raise SystemExit("icon.png not found in repo root")
 
-          for java_file in glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True):
-              src = Path(java_file).read_text()
-              if "OnBackPressedCallback" not in src:
-                  src = src.replace(
-                      "import com.getcapacitor.BridgeActivity;",
-                      "import android.os.Bundle;\nimport androidx.activity.OnBackPressedCallback;\nimport com.getcapacitor.BridgeActivity;"
-                  )
-                  hook = """
-  @Override
-  public void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-      @Override
-      public void handleOnBackPressed() {
-        if (getBridge() != null && getBridge().getWebView() != null) {
-          getBridge().getWebView().evaluateJavascript(
-            "if (window.triggerAppQuitModal) { window.triggerAppQuitModal(); }", null
-          );
-        }
-      }
-    });
-  }
-"""
-                  idx = src.rfind("}")
-                  if idx != -1:
-                      src = src[:idx] + hook + "}\n"
-                  Path(java_file).write_text(src)
+          for p in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"):
+              shutil.copyfile(icon, p)
+
+          for folder in glob.glob("android/app/src/main/res/mipmap-*"):
+              d = Path(folder)
+              if d.is_dir() and "anydpi" not in d.name:
+                  for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                      shutil.copyfile(icon, d / name)
+
+          for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              xml_path = Path("android/app/src/main/res/mipmap-anydpi-v26") / xml_name
+              xml_path.parent.mkdir(parents=True, exist_ok=True)
+              xml_path.write_text(
+                  '<?xml version="1.0" encoding="utf-8"?>\n'
+                  '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+                  '  <background android:drawable="@color/ic_launcher_background"/>\n'
+                  '  <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+                  '  <monochrome android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+                  '</adaptive-icon>\n',
+                  encoding="utf-8",
+              )
+
+          colors_xml = Path("android/app/src/main/res/values/ic_launcher_background.xml")
+          colors_xml.parent.mkdir(parents=True, exist_ok=True)
+          colors_xml.write_text(
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<resources>\n'
+              '  <color name="ic_launcher_background">#FFFFFF</color>\n'
+              '</resources>\n',
+              encoding="utf-8",
+          )
           PY
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew clean assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raychem-elbow-boot-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

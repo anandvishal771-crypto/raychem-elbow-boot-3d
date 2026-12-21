@@ -1,83 +1,46 @@
-name: Build Raychem Elbow Boot 3D APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
-  build-apk:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: "temurin"
-          java-version: "17"
-
-      - name: Prepare webDir (www)
-        run: |
-          mkdir -p www
-          if [ -f "index.html" ]; then
-            cp index.html www/index.html
-          elif [ -f "www/index.html" ]; then
-            echo "Using existing www/index.html"
-          else
-            FOUND_HTML=$(find . -maxdepth 3 -name "*.html" ! -path "./node_modules/*" ! -path "./android/*" | head -n 1)
-            if [ -n "$FOUND_HTML" ]; then
-              cp "$FOUND_HTML" www/index.html
-            else
-              echo "No HTML file found in repository"
-              ls -la
-              exit 1
-            fi
-          fi
-          [ -f icon.png ] && cp icon.png www/icon.png || true
-          [ -f icon2.png ] && cp icon2.png www/icon2.png || true
-
-      - name: Install Capacitor dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci || npm install
-          else
-            npm install
-          fi
-
-      - name: Add Android platform if missing
-        run: |
-          if [ ! -d "android" ]; then
-            ./node_modules/.bin/cap add android
-          fi
-          ./node_modules/.bin/cap sync android
-
       - name: Force Android launcher icon from icon.png
         run: |
           python3 - <<'PY'
           import glob, shutil
           from pathlib import Path
+          from PIL import Image
 
-          icon = Path("icon.png")
-          if not icon.exists():
+          icon_path = Path("icon.png")
+          if not icon_path.exists():
               raise SystemExit("icon.png not found in repo root")
 
-          for p in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"):
-              shutil.copyfile(icon, p)
+          src = Image.open(icon_path).convert("RGBA")
 
-          for folder in glob.glob("android/app/src/main/res/mipmap-*"):
-              d = Path(folder)
-              if d.is_dir() and "anydpi" not in d.name:
-                  for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                      shutil.copyfile(icon, d / name)
+          def make_padded_icon(size=512, scale=0.64):
+              canvas = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+              # Aspect ratio preserve karke center me fit karein
+              ratio = min((size * scale) / src.width, (size * scale) / src.height)
+              new_w = max(1, int(round(src.width * ratio)))
+              new_h = max(1, int(round(src.height * ratio)))
+              resized = src.resize((new_w, new_h), Image.Resampling.LANCZOS)
+              x = (size - new_w) // 2
+              y = (size - new_h) // 2
+              canvas.paste(resized, (x, y), resized)
+              return canvas
+
+          sizes = {
+              "mipmap-mdpi": 108,
+              "mipmap-hdpi": 162,
+              "mipmap-xhdpi": 216,
+              "mipmap-xxhdpi": 324,
+              "mipmap-xxxhdpi": 432,
+          }
+
+          for folder, px in sizes.items():
+              d = Path("android/app/src/main/res") / folder
+              d.mkdir(parents=True, exist_ok=True)
+              fg = make_padded_icon(px, scale=0.64)
+              fg.save(d / "ic_launcher_foreground.png", "PNG")
+
+              legacy_px = max(48, int(round(px * 0.45)))
+              legacy = make_padded_icon(legacy_px, scale=0.82).convert("RGB")
+              legacy.save(d / "ic_launcher.png", "PNG")
+              legacy.save(d / "ic_launcher_round.png", "PNG")
 
           for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
               xml_path = Path("android/app/src/main/res/mipmap-anydpi-v26") / xml_name
@@ -102,15 +65,3 @@ jobs:
               encoding="utf-8",
           )
           PY
-
-      - name: Build Debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew clean assembleDebug
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: raychem-elbow-boot-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk

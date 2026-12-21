@@ -33,14 +33,19 @@ jobs:
           [ -f icon2.png ] && cp icon2.png www/icon2.png || true
 
       - name: Install Capacitor dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || npm install
+          else
+            npm install
+          fi
 
       - name: Add Android platform if missing
         run: |
           if [ ! -d "android" ]; then
-            npx cap add android
+            ./node_modules/.bin/cap add android
           fi
-          npx cap sync android
+          ./node_modules/.bin/cap sync android
 
       - name: Build Debug APK
         run: |
